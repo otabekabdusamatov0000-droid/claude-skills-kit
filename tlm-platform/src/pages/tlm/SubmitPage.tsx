@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { AlertTriangle, CheckCircle2, CircleDashed, Send } from 'lucide-react'
 import { anketa, bandLabel, docById } from '../../data/schema'
 import { btn, Card, cx, fmtDate } from '../../components/ui'
-import { bandState, checkItem, docDone, progress, requiredDocIds, visibleSections } from '../../lib/rules'
-import { isLocked, useTlmCtx } from './TlmShell'
+import { bandState, checkItem, docDone, progress, requiredDocIds, returnedBands, visibleSections, withoutHiddenAnswers } from '../../lib/rules'
+import { DEADLINE, daysLeft } from '../../config'
+import { useTlmCtx } from './TlmShell'
 
 export function SubmitPage() {
   const { tlm, update, flush } = useTlmCtx()
@@ -17,13 +18,22 @@ export function SubmitPage() {
     .map((i) => ({ b, s, i, v: tlm.answers[i.id]?.value }))))
   const missingDocs = requiredDocIds(tlm).filter((d) => !docDone(tlm, d))
   const missingPhotos = anketa.photos.filter((ph) => !(tlm.photos[ph.id]?.length))
-  const ready = p.profileDone && !missingBands.length && !missingDocs.length && !missingPhotos.length
-  const locked = isLocked(tlm.status)
+  const missingNotes = sections.flatMap((s) => s.bands
+    .filter((b) => !b.optional && b.items.some((i) => tlm.answers[i.id]?.value === 'yoq') && !tlm.notes?.[b.n]?.trim())
+    .map((b) => ({ b, s })))
+  const ready = p.profileDone && !missingBands.length && !missingDocs.length && !missingPhotos.length && !missingNotes.length
+  const locked = tlm.status === 'yuborildi' || tlm.status === 'tekshiruvda' || tlm.status === 'tasdiqlandi'
 
   const submit = () => {
     update((t) => {
+      const again = t.status === 'qaytarildi'
+      const resubmitted = again ? returnedBands(t) : []
       const reviews = Object.fromEntries(Object.entries(t.reviews).filter(([, r]) => r.status === 'qabul'))
-      return { ...t, status: 'yuborildi', submittedAt: new Date().toISOString(), reviews }
+      const at = new Date().toISOString()
+      return {
+        ...withoutHiddenAnswers(t), status: 'yuborildi', submittedAt: at, reviews, resubmitted,
+        history: [...(t.history ?? []), { at, actor: 'tlm', action: again ? 'Qayta yuborildi' : 'Vazirlikka yuborildi', note: again ? `${resubmitted.length} ta band tuzatildi` : undefined }],
+      }
     })
     void flush()
   }
@@ -33,6 +43,12 @@ export function SubmitPage() {
       <Card className="flex flex-col items-start gap-3 p-6">
         <CheckCircle2 size={28} className="text-ok" />
         <h1 className="text-2xl font-extrabold">{tlm.status === 'tasdiqlandi' ? 'Anketa tasdiqlandi' : 'Anketa vazirlikka yuborildi'}</h1>
+        {tlm.status === 'tasdiqlandi' && tlm.verdict && (
+          <p className={cx('rounded-md px-3 py-2 text-sm font-semibold', tlm.verdict === 'mos' ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad')}>
+            Xulosa: {tlm.verdict === 'mos' ? 'Namunaviy talablarga mos' : 'Namunaviy talablarga to‘liq mos emas'}
+          </p>
+        )}
+        {tlm.reviewerNote && tlm.status === 'tasdiqlandi' && <p className="text-sm"><b>Vazirlik izohi:</b> {tlm.reviewerNote}</p>}
         <p className="text-sm text-muted">Yuborilgan sana: {fmtDate(tlm.submittedAt)}. Vazirlik izoh qoldirsa, qaytarilgan bandlar bu yerda va bo‘limlarda qizil bilan ko‘rsatiladi.</p>
       </Card>
     )
@@ -42,7 +58,7 @@ export function SubmitPage() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-2xl font-extrabold">Tekshirish va yuborish</h1>
-        <p className="text-sm text-muted">Yuborishdan oldin quyidagilarni ko‘rib chiqing.</p>
+        <p className="text-sm text-muted">Yuborishdan oldin quyidagilarni ko‘rib chiqing. Topshirish muddati: <span className="num font-semibold text-fg">{fmtDate(DEADLINE + 'T12:00:00')}</span>{daysLeft() < 0 && <span className="text-bad"> (muddat o‘tgan)</span>}.</p>
       </div>
       {tlm.status === 'qaytarildi' && tlm.reviewerNote && (
         <p className="rounded-md border border-bad bg-bad-soft px-3 py-2 text-sm text-bad"><b>Vazirlik:</b> {tlm.reviewerNote}</p>
@@ -61,6 +77,13 @@ export function SubmitPage() {
         <Row ok={!missingDocs.length} title={missingDocs.length ? `${missingDocs.length} ta hujjat yuklanmagan` : 'Barcha hujjatlar yuklangan'}>
           <ul className="flex flex-col gap-0.5">
             {missingDocs.map((d) => <li key={d}><Link to={`../hujjatlar?doc=${d}`} className="hover:text-accent hover:underline">{docById.get(d)?.title}</Link></li>)}
+          </ul>
+        </Row>
+        <Row ok={!missingNotes.length} title={missingNotes.length ? `${missingNotes.length} ta “mavjud emas” javobiga izoh yozilmagan` : '“Mavjud emas” javoblariga izoh yozilgan'}>
+          <ul className="flex flex-wrap gap-1.5">
+            {missingNotes.map(({ b, s }) => (
+              <li key={b.n}><Link to={`../bolim/${s.id}`} className="num inline-block rounded bg-surface-2 px-1.5 py-0.5 font-mono text-xs hover:text-accent">{b.n}</Link></li>
+            ))}
           </ul>
         </Row>
         <Row ok={!missingPhotos.length} title={missingPhotos.length ? `${missingPhotos.length} ta hudud surati yo‘q` : 'Fotosuratlar yuklangan'}>

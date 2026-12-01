@@ -3,11 +3,12 @@ import { anketa } from '../../data/schema'
 import { previewUrl } from '../../api'
 import { FilePicker } from '../../components/FilePicker'
 import { Card } from '../../components/ui'
-import { isLocked, useTlmCtx } from './TlmShell'
+import { useTlmCtx } from './TlmShell'
+import { canEditPhotos } from '../../lib/rules'
 
 export function PhotosPage() {
   const { tlm, update } = useTlmCtx()
-  const ro = isLocked(tlm.status)
+  const ro = !canEditPhotos(tlm)
   return (
     <div className="flex flex-col gap-5">
       <div>

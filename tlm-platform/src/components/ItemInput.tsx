@@ -60,7 +60,12 @@ export function ItemInput({ item, answer, profile, onChange, readOnly }: Props) 
         <div className="flex items-center overflow-hidden rounded-md border border-line bg-surface focus-within:border-accent">
           <input id={id} type="number" inputMode="decimal" step="any" readOnly={readOnly}
             value={v === undefined || v === '' ? '' : String(v)}
-            onChange={(e) => (e.target.value === '' ? onChange(undefined) : set(Number(e.target.value)))}
+            min={0}
+            onChange={(e) => {
+              if (e.target.value === '') return onChange(undefined)
+              const n = Number(e.target.value)
+              if (n >= 0) set(n)
+            }}
             className="num w-32 bg-transparent px-2.5 py-1.5 text-sm outline-none" />
           <span className="border-l border-line bg-surface-2 px-2 py-1.5 text-xs text-muted">{inp.unit}</span>
         </div>

@@ -21,6 +21,9 @@ export type DocEntry = { files: FileMeta[]; na?: boolean; naReason?: string }
 export type ReviewStatus = 'qabul' | 'qaytarildi'
 export type BandReview = { status: ReviewStatus; comment?: string; at: string }
 
+export type HistoryEvent = { at: string; actor: 'tlm' | 'vazirlik'; action: string; note?: string }
+export type Verdict = 'mos' | 'mos_emas'
+
 export type TlmStatus = 'yangi' | 'toldirilmoqda' | 'yuborildi' | 'tekshiruvda' | 'qaytarildi' | 'tasdiqlandi'
 
 export type Tlm = {
@@ -38,6 +41,13 @@ export type Tlm = {
   photos: Record<string, FileMeta[]>
   reviews: Record<string, BandReview>
   reviewerNote?: string
+  /** Band bo'yicha TLM izohi (masalan, "mavjud emas" sababi). */
+  notes: Record<string, string>
+  /** Oxirgi qayta yuborishda o'zgartirilgan (avval qaytarilgan) bandlar. */
+  resubmitted: number[]
+  /** Yakuniy xulosa: Namunaviy talablarga muvofiqligi (reyestrga kiritish asosi). */
+  verdict?: Verdict
+  history: HistoryEvent[]
   submittedAt?: string
   updatedAt: string
   isSample?: boolean

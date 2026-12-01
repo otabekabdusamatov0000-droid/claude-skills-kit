@@ -32,13 +32,25 @@ Vite + React 19 + TypeScript + Tailwind v4 + react-router (HashRouter) + lucide-
 - `src/pages/tlm/*` — TLM tomoni: Profil → Bo'limlar → Hujjatlar → Fotosuratlar → Tekshirish va yuborish.
 - `src/pages/admin/*` — Vazirlik: TLMlar ro'yxati (KPI, filtr, TLM qo'shish + havola), band bo'yicha tekshiruv (qabul / izoh bilan qaytarish), yakunlash.
 
+## Sinov
+Har o'zgarishdan keyin: `npx tsc -b && npm run build:preview && node scripts/e2e.cjs` — hammasi OK bo'lishi kerak.
+
+## Biznes qoidalari (src/lib/rules.ts)
+- To'ldirish bosqichida hammasi tahrirlanadi; qaytarilganda faqat qaytarilgan bandlar va ularga bog'liq hujjatlar; yuborilgandan keyin hech narsa.
+- Band "mavjud emas"/"tegishli emas" bo'lsa, uning hujjati talab qilinmaydi. Majburiy bandda "mavjud emas" bo'lsa, izoh majburiy.
+- Ommaviy qabul faqat to'liq va talabga mos bandlarga. Yakuniy xulosa: talabga mos kelmagan band bo'lsa — "mos emas" (reyestrga kiritilmaydi).
+
 ## Holatlar oqimi
 yangi → toldirilmoqda → yuborildi → tekshiruvda → (qaytarildi → yuborildi …) → tasdiqlandi
 
 ## Jurnal
 - 2026-12-01: Anketa .docx ga huquqiy asos va hujjat satrlari qo'shildi. Platformaning 1-versiyasi (UI + mock backend) yaratildi.
+- 2026-12-01: QA 1-tur (`QA.md`). Qaytarilganda faqat qaytarilgan bandlar tahrirlanadi; qayta yuborilgan bandlar belgisi;
+  xavfsiz ommaviy qabul; yakuniy xulosa (mos / mos emas); "mavjud emas" uchun izoh; tarix; muddat (`src/config.ts`);
+  vazirlik filtrlari va CSV eksport. E2E sinov: `npm run build:preview && node scripts/e2e.cjs` (20/20 o'tdi).
 
-## Keyingi qadamlar (taklif)
+## Keyingi qadamlar (taklif) — batafsil `QA.md` oxirida
+0. Yuborishni ERI (E-IMZO) bilan imzolash; vazirlik rollari (markaziy / hududiy boshqarma).
 1. Backend: fayllar saqlash joyi (foydalanuvchi hal qiladi), API, autentifikatsiya (OneID / STIR + taklif tokeni).
 2. Davlat bazalari integratsiyasi: Kadastr (maydon, yer toifasi), yagona reyestr (nomi, IFUT), Bojxona qo'mitasi (ombor reyestri).
 3. Vazirlik uchun Excel eksport va TLM bo'yicha PDF xulosa.

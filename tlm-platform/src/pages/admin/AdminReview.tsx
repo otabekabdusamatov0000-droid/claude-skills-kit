@@ -8,7 +8,7 @@ import { useTlm } from '../../lib/useTlm'
 import { BandCard } from '../../components/BandCard'
 import { DemoBanner, TopBar } from '../../components/TopBar'
 import { Bar, btn, Card, cx, fmtDate, fmtSize, StatusPill } from '../../components/ui'
-import { progress, requiredDocIds, visibleSections } from '../../lib/rules'
+import { bandState, failedBands, progress, requiredDocIds, visibleSections } from '../../lib/rules'
 import { inviteLink } from '../../lib/invite'
 
 export function AdminReview() {
@@ -17,6 +17,7 @@ export function AdminReview() {
   const [tab, setTab] = useState<'anketa' | 'hujjatlar'>('anketa')
   const [note, setNote] = useState('')
   const [copied, setCopied] = useState(false)
+  const [filter, setFilter] = useState<'all' | 'todo' | 'fail' | 'returned'>('all')
   if (loading) return <div className="p-8 text-muted">Yuklanmoqda…</div>
   if (!tlm) return <div className="p-8">TLM topilmadi.</div>
 
@@ -29,13 +30,37 @@ export function AdminReview() {
   const allReviewed = reviewed === bands.length && bands.length > 0
 
   const review = (n: number, status: 'qabul' | 'qaytarildi', comment?: string) =>
-    update((t) => ({ ...t, status: t.status === 'yuborildi' ? 'tekshiruvda' : t.status, reviews: { ...t.reviews, [n]: { status, comment, at: new Date().toISOString() } } }))
-  const acceptRest = () => update((t) => {
+    update((t) => {
+      const at = new Date().toISOString()
+      const started = t.status === 'yuborildi'
+      return {
+        ...t, status: started ? 'tekshiruvda' : t.status, reviews: { ...t.reviews, [n]: { status, comment, at } },
+        history: started ? [...(t.history ?? []), { at, actor: 'vazirlik', action: 'Tekshiruv boshlandi' }] : t.history,
+      }
+    })
+  // Ommaviy qabul faqat to'liq va talabga mos bandlarga — mos kelmaganlari alohida ko'rib chiqiladi.
+  const easy = bands.filter((b) => !tlm.reviews[b.n] && !bandState(b, tlm).failed && bandState(b, tlm).complete)
+  const acceptEasy = () => update((t) => {
     const reviews = { ...t.reviews }
-    bands.forEach((b) => { if (!reviews[b.n]) reviews[b.n] = { status: 'qabul', at: new Date().toISOString() } })
-    return { ...t, status: 'tekshiruvda', reviews }
+    const at = new Date().toISOString()
+    easy.forEach((b) => { reviews[b.n] = { status: 'qabul', at } })
+    const started = t.status === 'yuborildi'
+    return { ...t, status: 'tekshiruvda', reviews, history: started ? [...(t.history ?? []), { at, actor: 'vazirlik', action: 'Tekshiruv boshlandi' }] : t.history }
   })
-  const finish = () => update((t) => ({ ...t, status: returned ? 'qaytarildi' : 'tasdiqlandi', reviewerNote: note.trim() || t.reviewerNote }))
+  const failing = failedBands(tlm)
+  const finish = () => update((t) => {
+    const at = new Date().toISOString()
+    if (returned) {
+      return { ...t, status: 'qaytarildi', reviewerNote: note.trim() || `${returned} ta band bo‘yicha aniqlik kiritish kerak.`,
+        history: [...(t.history ?? []), { at, actor: 'vazirlik', action: 'Qaytarildi', note: `${returned} ta band` }] }
+    }
+    const verdict = failing.length ? 'mos_emas' : 'mos'
+    return { ...t, status: 'tasdiqlandi', verdict, reviewerNote: note.trim() || undefined, resubmitted: [],
+      history: [...(t.history ?? []), { at, actor: 'vazirlik', action: 'Tasdiqlandi', note: verdict === 'mos' ? 'Namunaviy talablarga mos' : `${failing.length} ta talab bajarilmagan` }] }
+  })
+  const shown = (b: (typeof bands)[number]) =>
+    filter === 'all' || (filter === 'todo' && !tlm.reviews[b.n]) || (filter === 'fail' && bandState(b, tlm).failed) || (filter === 'returned' && tlm.reviews[b.n]?.status === 'qaytarildi')
+  const counts = { all: bands.length, todo: bands.length - reviewed, fail: failing.length, returned }
 
   return (
     <div className="min-h-full">
@@ -73,12 +98,27 @@ export function AdminReview() {
             </Card>
           )}
 
-          {tab === 'anketa' && sections.map((s) => (
-            <section key={s.id} className="flex flex-col gap-3">
-              <h2 className="pt-2 text-lg font-bold">{s.title}</h2>
-              {s.bands.map((b) => <ReviewBand key={b.n} band={b} tlm={tlm} canReview={canReview} onReview={review} />)}
-            </section>
-          ))}
+          {tab === 'anketa' && bands.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {([['all', 'Barchasi'], ['todo', 'Ko‘rib chiqilmagan'], ['fail', 'Talabga mos emas'], ['returned', 'Qaytarilgan']] as const).map(([k, l]) => (
+                <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}
+                  className={cx('rounded-full border px-3 py-1 text-xs font-semibold', filter === k ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted hover:text-fg')}>
+                  {l} <span className="num">{counts[k]}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {tab === 'anketa' && sections.map((s) => {
+            const list = s.bands.filter(shown)
+            if (!list.length) return null
+            return (
+              <section key={s.id} className="flex flex-col gap-3">
+                <h2 className="pt-2 text-lg font-bold">{s.title}</h2>
+                {list.map((b) => <ReviewBand key={b.n} band={b} tlm={tlm} canReview={canReview} onReview={review} />)}
+              </section>
+            )
+          })}
+          {tab === 'anketa' && bands.length > 0 && !bands.some(shown) && <p className="py-6 text-center text-sm text-muted">Bu filtr bo‘yicha band yo‘q.</p>}
           {tab === 'hujjatlar' && <DocsList tlm={tlm} />}
         </div>
 
@@ -101,13 +141,39 @@ export function AdminReview() {
           {canReview && (
             <Card className="flex flex-col gap-3 p-4">
               <h2 className="font-bold">Tekshiruvni yakunlash</h2>
-              {!allReviewed && <button type="button" className={btn.ghost} onClick={acceptRest}><Check size={15} /> Qolgan {bands.length - reviewed} bandni qabul qilish</button>}
+              {easy.length > 0 && <button type="button" className={btn.ghost} onClick={acceptEasy}><Check size={15} /> Talabga mos {easy.length} ta bandni qabul qilish</button>}
+              {allReviewed && !returned && (
+                <p className={cx('rounded-md px-3 py-2 text-sm', failing.length ? 'bg-bad-soft text-bad' : 'bg-ok-soft text-ok')}>
+                  {failing.length ? `Xulosa: ${failing.length} ta talab bajarilmagan — Namunaviy talablarga to‘liq mos emas.` : 'Xulosa: Namunaviy talablarga mos.'}
+                </p>
+              )}
               <textarea id="reviewer-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="TLMga umumiy izoh (ixtiyoriy)"
                 className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-sm outline-none focus:border-accent" />
               <button type="button" className={returned ? btn.ghost + ' border-bad text-bad' : btn.primary} disabled={!allReviewed} onClick={finish}>
                 {returned ? <><CornerUpLeft size={15} /> {returned} ta band bilan qaytarish</> : <><Check size={15} /> Tasdiqlash</>}
               </button>
-              {!allReviewed && <p className="text-xs text-muted">Avval barcha bandlarni ko‘rib chiqing.</p>}
+              {!allReviewed && <p className="text-xs text-muted">Yakunlash uchun barcha bandlarni ko‘rib chiqing: yana {bands.length - reviewed} ta.</p>}
+            </Card>
+          )}
+          {tlm.status === 'tasdiqlandi' && tlm.verdict && (
+            <Card className={cx('p-4 text-sm font-semibold', tlm.verdict === 'mos' ? 'text-ok' : 'text-bad')}>
+              {tlm.verdict === 'mos' ? 'Namunaviy talablarga mos. Reyestrga kiritish mumkin.' : 'Namunaviy talablarga to‘liq mos emas. Reyestrga kiritilmaydi.'}
+            </Card>
+          )}
+          {(tlm.history?.length ?? 0) > 0 && (
+            <Card className="flex flex-col gap-2 p-4">
+              <h2 className="font-bold">Tarix</h2>
+              <ol className="flex flex-col gap-2">
+                {[...tlm.history].reverse().map((h, i) => (
+                  <li key={i} className="flex gap-2 text-sm">
+                    <span className={cx('mt-1.5 size-2 shrink-0 rounded-full', h.actor === 'tlm' ? 'bg-accent' : 'bg-warn')} />
+                    <span className="min-w-0">
+                      <span className="font-medium">{h.action}</span>{h.note && <span className="text-muted"> · {h.note}</span>}
+                      <span className="num block text-xs text-muted">{fmtDate(h.at)} · {h.actor === 'tlm' ? 'TLM' : 'Vazirlik'}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </Card>
           )}
           {!canReview && tlm.profile.type && (
@@ -147,7 +213,7 @@ function ReviewBand({ band, tlm, canReview, onReview }: { band: Band; tlm: Tlm; 
       )}
     </div>
   )
-  return <BandCard band={band} tlm={tlm} readOnly footer={footer} />
+  return <BandCard band={band} tlm={tlm} readOnly footer={footer} showResubmitted />
 }
 
 function DocsList({ tlm }: { tlm: Tlm }) {

@@ -34,7 +34,7 @@ const SPECS: SeedSpec[] = [
   { id: 'smp-03', name: 'Namuna: Termiz xalqaro TLM', stir: '306 901 455', region: 'Surxondaryo viloyati', district: 'Termiz shahri', status: 'tekshiruvda',
     profile: { type: 'xalqaro', warehouseClasses: ['A+', 'A'], hasRail: true, hasRiver: true, oversize: true, openCustoms: true }, fill: 1, failRate: 0.04, seed: 33, person: 'S. Normatov' },
   { id: 'smp-04', name: 'Namuna: Andijon hududiy TLM', stir: '303 220 761', region: 'Andijon viloyati', district: 'Asaka tumani', status: 'qaytarildi',
-    profile: { type: 'hududiy', warehouseClasses: ['B'] }, fill: 0.95, failRate: 0.18, seed: 44, person: 'M. Yusupov' },
+    profile: { type: 'hududiy', warehouseClasses: ['B'] }, fill: 1, failRate: 0.18, seed: 44, person: 'M. Yusupov' },
   { id: 'smp-05', name: 'Namuna: Samarqand hududiy TLM', stir: '304 556 309', region: 'Samarqand viloyati', district: 'Pastdarg‘om tumani', status: 'tasdiqlandi',
     profile: { type: 'hududiy', warehouseClasses: ['B+', 'B'], hasRail: true }, fill: 1, failRate: 0, seed: 55, person: 'N. Saidova' },
   { id: 'smp-06', name: 'Namuna: Xorazm hududiy TLM', stir: '308 014 552', region: 'Xorazm viloyati', district: 'Urganch tumani', status: 'yangi',
@@ -51,7 +51,8 @@ function buildTlm(s: SeedSpec): Tlm {
   const tlm: Tlm = {
     id: s.id, name: s.name, stir: s.stir, region: s.region, district: s.district,
     contact: { person: s.person, phone: '+998 ' + String(90 + Math.floor(r() * 9)) + ' ' + String(100 + Math.floor(r() * 899)) + '-' + String(10 + Math.floor(r() * 89)) + '-' + String(10 + Math.floor(r() * 89)) },
-    status: s.status, inviteToken: uid() + uid(), profile, answers: {}, docs: {}, photos: {}, reviews: {},
+    status: s.status, inviteToken: uid() + uid(), profile, answers: {}, docs: {}, photos: {}, reviews: {}, notes: {}, resubmitted: [],
+    history: [{ at: iso(20), actor: 'vazirlik', action: 'TLM qo‘shildi, havola yuborildi' }],
     updatedAt: iso(Math.floor(r() * 10)), isSample: true,
   }
   if (!profile.type) return tlm
@@ -75,6 +76,9 @@ function buildTlm(s: SeedSpec): Tlm {
       tlm.answers[it.id] = a
     }
   }
+  for (const b of visibleBands(profile)) {
+    if (!b.optional && b.items.some((i) => tlm.answers[i.id]?.value === 'yoq')) tlm.notes[b.n] = 'Bartaraf etish 2027-yil I choragiga rejalashtirilgan (namuna izoh).'
+  }
   const docs = requiredDocIds(tlm)
   docs.forEach((d, i) => {
     if (r() > s.fill) return
@@ -84,15 +88,24 @@ function buildTlm(s: SeedSpec): Tlm {
     if (r() > s.fill) return
     tlm.photos[p.id] = [fakeFile(`${p.id}_1.jpg`, r, i), fakeFile(`${p.id}_2.jpg`, r, i)]
   })
-  if (['yuborildi', 'tekshiruvda', 'qaytarildi', 'tasdiqlandi'].includes(s.status)) tlm.submittedAt = iso(2 + Math.floor(r() * 6))
+  if (profile.type) tlm.history.push({ at: iso(15), actor: 'tlm', action: 'Anketani to‘ldirishni boshladi' })
+  if (['yuborildi', 'tekshiruvda', 'qaytarildi', 'tasdiqlandi'].includes(s.status)) {
+    tlm.submittedAt = iso(2 + Math.floor(r() * 6))
+    tlm.history.push({ at: tlm.submittedAt, actor: 'tlm', action: 'Vazirlikka yuborildi' })
+  }
   const vb = visibleBands(profile)
   if (s.status === 'tekshiruvda') vb.slice(0, 18).forEach((b) => (tlm.reviews[b.n] = { status: 'qabul', at: iso(1) }))
-  if (s.status === 'tasdiqlandi') vb.forEach((b) => (tlm.reviews[b.n] = { status: 'qabul', at: iso(1) }))
+  if (s.status === 'tasdiqlandi') {
+    vb.forEach((b) => (tlm.reviews[b.n] = { status: 'qabul', at: iso(1) }))
+    tlm.verdict = 'mos'
+    tlm.history.push({ at: iso(1), actor: 'vazirlik', action: 'Tasdiqlandi', note: 'Namunaviy talablarga mos' })
+  }
   if (s.status === 'qaytarildi') {
     vb.forEach((b) => (tlm.reviews[b.n] = { status: 'qabul', at: iso(1) }))
     tlm.reviews[11] = { status: 'qaytarildi', comment: 'Kadastr pasportidagi maydon anketadagidan farq qiladi. Yangilangan kadastr pasportini yuklang.', at: iso(1) }
     tlm.reviews[30] = { status: 'qaytarildi', comment: 'Nazorat yo‘lagi kengligi bo‘yicha o‘lchov dalolatnomasi yuklanmagan.', at: iso(1) }
     tlm.reviewerNote = 'Ikki band bo‘yicha aniqlik kiritish kerak.'
+    tlm.history.push({ at: iso(1), actor: 'vazirlik', action: 'Qaytarildi', note: '2 ta band' })
   }
   return tlm
 }

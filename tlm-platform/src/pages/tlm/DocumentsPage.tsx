@@ -5,14 +5,13 @@ import { anketa, docById } from '../../data/schema'
 import type { DocEntry } from '../../api/types'
 import { FilePicker } from '../../components/FilePicker'
 import { cx } from '../../components/ui'
-import { docDone, requiredDocIds, visibleBands, visibleSections } from '../../lib/rules'
-import { isLocked, useTlmCtx } from './TlmShell'
+import { canEditDoc, docDone, requiredDocIds, visibleBands, visibleSections } from '../../lib/rules'
+import { useTlmCtx } from './TlmShell'
 
 export function DocumentsPage() {
   const { tlm, update } = useTlmCtx()
   const [params] = useSearchParams()
   const focus = params.get('doc')
-  const ro = isLocked(tlm.status)
   const ids = requiredDocIds(tlm)
   const bands = visibleBands(tlm.profile)
   const sectionOf = new Map(visibleSections(tlm.profile).flatMap((s) => s.bands.map((b) => [b.n, s.id] as const)))
@@ -37,6 +36,7 @@ export function DocumentsPage() {
         </div>
         <p className="num text-sm text-muted">{done} / {ids.length} yuklangan</p>
       </div>
+      {tlm.status === 'qaytarildi' && <p className="rounded-md bg-bad-soft px-3 py-2 text-sm text-bad">Faqat qaytarilgan bandlarga tegishli hujjatlarni almashtirish mumkin.</p>}
 
       {groups.map(({ g, title, docs }) => (
         <section key={g} className="flex flex-col gap-2">
@@ -47,6 +47,7 @@ export function DocumentsPage() {
               const entry = tlm.docs[id]
               const ok = docDone(tlm, id)
               const covers = bands.filter((b) => b.docIds.includes(id))
+              const ro = !canEditDoc(tlm, id)
               return (
                 <div key={id} id={`doc-${id}`} className={cx('flex flex-col gap-3 p-4 md:flex-row md:items-start', focus === id && 'bg-accent-soft/60')}>
                   <div className="flex min-w-0 flex-1 gap-3">

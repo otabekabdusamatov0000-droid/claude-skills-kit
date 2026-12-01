@@ -4,9 +4,10 @@ import { useTlm, type TlmCtx } from '../../lib/useTlm'
 import { DemoBanner, TopBar } from '../../components/TopBar'
 import { Bar, cx, StatusPill } from '../../components/ui'
 import { bandState, progress, visibleSections } from '../../lib/rules'
+import { DEADLINE, daysLeft } from '../../config'
+import { fmtDate } from '../../components/ui'
 
 export const useTlmCtx = () => useOutletContext<TlmCtx>()
-export const isLocked = (s: string) => s === 'yuborildi' || s === 'tekshiruvda' || s === 'tasdiqlandi'
 
 export function TlmShell() {
   const { id } = useParams()
@@ -47,6 +48,11 @@ export function TlmShell() {
               <span className="num font-semibold">{p.percent}%</span>
             </div>
             <Bar value={p.percent} />
+            {(tlm.status === 'yangi' || tlm.status === 'toldirilmoqda' || tlm.status === 'qaytarildi') && (
+              <p className={cx('text-xs', daysLeft() <= 3 ? 'font-semibold text-bad' : 'text-muted')}>
+                Muddat: {fmtDate(DEADLINE + 'T12:00:00')} · {daysLeft() >= 0 ? `${daysLeft()} kun qoldi` : 'muddat o‘tgan'}
+              </p>
+            )}
           </div>
           <nav aria-label="Anketa bo‘limlari" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0">
             {item('profil', 'Profil', p.profileDone ? <Check size={14} className="text-ok" /> : <span className="text-xs text-warn">boshlang</span>, <ClipboardList size={15} className="shrink-0" />)}

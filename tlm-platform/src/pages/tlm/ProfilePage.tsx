@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Database } from 'lucide-react'
 import type { Profile, TlmType, WarehouseClass } from '../../api/types'
 import { btn, Card, cx } from '../../components/ui'
-import { allBandCount, visibleBands, visibleSections } from '../../lib/rules'
-import { isLocked, useTlmCtx } from './TlmShell'
+import { allBandCount, canEditProfile, visibleBands, visibleSections } from '../../lib/rules'
+import { useTlmCtx } from './TlmShell'
 
 const TYPES: { v: TlmType; title: string; desc: string }[] = [
   { v: 'xalqaro', title: 'Xalqaro TLM', desc: 'Maydoni kamida 4 ga. Xorijga to‘g‘ridan-to‘g‘ri yuk jo‘natadi, bojxona nazorati zonasi bor.' },
@@ -26,7 +26,7 @@ const FLAGS: { k: keyof Pick<Profile, 'hasRail' | 'hasRiver' | 'oversize' | 'ope
 
 export function ProfilePage() {
   const { tlm, update } = useTlmCtx()
-  const ro = isLocked(tlm.status)
+  const ro = !canEditProfile(tlm)
   const p = tlm.profile
   const set = (patch: Partial<Profile>) => update((t) => ({ ...t, status: t.status === 'yangi' ? 'toldirilmoqda' : t.status, profile: { ...t.profile, ...patch } }))
   const bands = visibleBands(p).length
@@ -39,6 +39,7 @@ export function ProfilePage() {
         <h1 className="text-2xl font-extrabold">Profil</h1>
         <p className="text-sm text-muted">Bu javoblar anketada qaysi bandlar ko‘rinishini belgilaydi.</p>
       </div>
+      {ro && <p className="rounded-md bg-surface-2 px-3 py-2 text-sm text-muted">Anketa yuborilgan, profilni o‘zgartirib bo‘lmaydi. Profilda xato bo‘lsa, vazirlikka murojaat qiling.</p>}
 
       <Card className="p-4">
         <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-accent"><Database size={14} /> Davlat bazalaridan olingan</div>

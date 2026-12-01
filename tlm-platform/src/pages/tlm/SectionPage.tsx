@@ -2,8 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { BandCard } from '../../components/BandCard'
 import { btn } from '../../components/ui'
-import { bandState, visibleSections } from '../../lib/rules'
-import { isLocked, useTlmCtx } from './TlmShell'
+import { bandState, canEditBand, canEditProfile, returnedBands, visibleSections } from '../../lib/rules'
+import { useTlmCtx } from './TlmShell'
 
 export function SectionPage() {
   const { sectionId } = useParams()
@@ -15,7 +15,6 @@ export function SectionPage() {
   const prev = sections[idx - 1]
   const next = sections[idx + 1]
   const done = s.bands.filter((b) => bandState(b, tlm).complete).length
-  const ro = isLocked(tlm.status)
 
   return (
     <div className="flex flex-col gap-4">
@@ -26,9 +25,11 @@ export function SectionPage() {
         </div>
         <p className="num text-sm text-muted">{done} / {s.bands.length} band to‘ldirilgan</p>
       </div>
-      {ro && <p className="rounded-md bg-surface-2 px-3 py-2 text-sm text-muted">Anketa yuborilgan. O‘zgartirish faqat vazirlik qaytargandan keyin mumkin.</p>}
+      {tlm.status === 'qaytarildi' && <p className="rounded-md bg-bad-soft px-3 py-2 text-sm text-bad">Vazirlik {returnedBands(tlm).length} ta bandni qaytardi. Faqat shu bandlarni tahrirlash mumkin, qolganlari qabul qilingan.</p>}
+      {!canEditProfile(tlm) && tlm.status !== 'qaytarildi' && <p className="rounded-md bg-surface-2 px-3 py-2 text-sm text-muted">Anketa yuborilgan. O‘zgartirish faqat vazirlik qaytargandan keyin mumkin.</p>}
       {s.bands.map((b) => (
-        <BandCard key={b.n} band={b} tlm={tlm} readOnly={ro} docsLink="../hujjatlar"
+        <BandCard key={b.n} band={b} tlm={tlm} readOnly={!canEditBand(tlm, b.n)} docsLink="../hujjatlar"
+          onNote={(text) => update((t) => ({ ...t, notes: { ...t.notes, [b.n]: text } }))}
           onAnswer={(itemId, a) => update((t) => {
             const answers = { ...t.answers }
             if (a === undefined) delete answers[itemId]; else answers[itemId] = a

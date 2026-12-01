@@ -2,7 +2,7 @@ import type { Api, FileMeta, Tlm } from './types'
 import { seedTlms, uid } from './seed'
 import { emptyProfile } from '../lib/rules'
 
-const KEY = 'tlm-platform:v1'
+const KEY = 'tlm-platform:v2'
 
 function load(): Tlm[] {
   try {
@@ -37,7 +37,8 @@ export const mockApi: Api = {
   async createTlm(input) {
     const t: Tlm = {
       ...input, id: uid(), status: 'yangi', inviteToken: uid() + uid(), profile: emptyProfile(),
-      answers: {}, docs: {}, photos: {}, reviews: {}, updatedAt: new Date().toISOString(),
+      answers: {}, docs: {}, photos: {}, reviews: {}, notes: {}, resubmitted: [], updatedAt: new Date().toISOString(),
+      history: [{ at: new Date().toISOString(), actor: 'vazirlik', action: 'TLM qo‘shildi, havola yuborildi' }],
     }
     cache = [t, ...db()]
     persist(cache)

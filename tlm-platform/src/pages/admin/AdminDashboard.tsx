@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Copy, Plus, Search, X } from 'lucide-react'
+import { Copy, Download, Plus, Search, X } from 'lucide-react'
+import { DEADLINE, daysLeft } from '../../config'
 import { api, type Tlm, type TlmStatus } from '../../api'
 import { REGIONS } from '../../api/seed'
 import { DemoBanner, TopBar } from '../../components/TopBar'
@@ -39,8 +40,9 @@ export function AdminDashboard() {
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-extrabold">TLMlar xatlovi</h1>
-            <p className="text-sm text-muted">Anketa to‘ldirilishi va tekshiruv holati</p>
+            <p className="text-sm text-muted">Topshirish muddati: <span className="num font-semibold text-fg">{fmtDate(DEADLINE + 'T12:00:00')}</span> · {daysLeft() >= 0 ? `${daysLeft()} kun qoldi` : 'muddat o‘tgan'}</p>
           </div>
+          <button type="button" className={btn.ghost} onClick={() => exportCsv(filtered.map((r) => r.t))}><Download size={16} /> Excel (CSV)</button>
           <button type="button" className={btn.primary} onClick={() => { setAdding(true); setCreated(null) }}><Plus size={16} /> TLM qo‘shish</button>
         </div>
 
@@ -98,7 +100,8 @@ export function AdminDashboard() {
                     <div className="flex items-center gap-2"><Bar value={p.percent} tone={p.percent === 100 ? 'ok' : 'accent'} /><span className="num w-9 text-right text-xs">{p.percent}%</span></div>
                   </td>
                   <td className="num px-3 py-3 text-right">
-                    {p.compliance === null ? <span className="text-muted">—</span>
+                    {t.verdict ? <span className={cx('rounded-full px-2 py-0.5 text-xs font-semibold', t.verdict === 'mos' ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad')}>{t.verdict === 'mos' ? 'Mos' : 'Mos emas'}</span>
+                      : p.compliance === null ? <span className="text-muted">—</span>
                       : <span className={cx('font-semibold', p.compliance >= 95 ? 'text-ok' : p.compliance >= 80 ? 'text-warn' : 'text-bad')}>{p.compliance}%</span>}
                     {p.failed > 0 && <div className="text-xs text-bad">{p.failed} ta mos emas</div>}
                   </td>
@@ -112,6 +115,20 @@ export function AdminDashboard() {
       </main>
     </div>
   )
+}
+
+function exportCsv(list: Tlm[]) {
+  const head = ['Nomi', 'STIR', 'Hudud', 'Tuman', 'Turi', 'Holat', 'To‘ldirilganlik %', 'Muvofiqlik %', 'Mos emas bandlar', 'Xulosa', 'Yuborilgan', 'Mas’ul', 'Telefon']
+  const rows = list.map((t) => {
+    const p = progress(t)
+    return [t.name, t.stir, t.region, t.district, t.profile.type ?? '', STATUS[t.status].label, p.percent, p.compliance ?? '', p.failed,
+      t.verdict === 'mos' ? 'Mos' : t.verdict === 'mos_emas' ? 'Mos emas' : '', fmtDate(t.submittedAt), t.contact.person, t.contact.phone]
+  })
+  const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n')
+  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url; a.download = `tlm-xatlov-${new Date().toISOString().slice(0, 10)}.csv`; a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 function AddTlm({ onClose, onCreated }: { onClose: () => void; onCreated: (t: Tlm) => void }) {

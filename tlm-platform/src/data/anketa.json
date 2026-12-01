@@ -1,0 +1,3273 @@
+{
+ "source": "Transport vazirligi xatiga ilova — TLMlarni Namunaviy talablar asosida xatlovdan o‘tkazish anketasi",
+ "legalNote": "VMQ-633 — Vazirlar Mahkamasining 2025-yil 8-oktabrdagi 633-son qarori, 1-ilova (Namunaviy talablar).",
+ "sections": [
+  {
+   "id": "umumiy",
+   "title": "Umumiy ma’lumotlar",
+   "condition": null,
+   "bands": [
+    {
+     "n": 1,
+     "legal": "VMQ-633, 1-ilova, 1–3-bandlar; \"Tadbirkorlik faoliyati erkinligining kafolatlari to‘g‘risida\"gi Qonun (yuridik shaxsni davlat ro‘yxatidan o‘tkazish).",
+     "docsHint": "Yuridik shaxsni davlat ro‘yxatidan o‘tkazganlik to‘g‘risidagi guvohnoma (my.gov.uz ko‘chirmasi), Ustav, STIR, TLM rahbari tayinlangani to‘g‘risidagi buyruq.",
+     "docIds": [
+      "D01",
+      "D02"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "1.1",
+       "text": "Nomi",
+       "input": {
+        "kind": "text",
+        "placeholder": "TLM to‘liq nomi"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "legal": "VMQ-633, 1-ilova, 3-band (xalqaro / hududiy TLM turi); Iqtisodiy faoliyat turlari umumdavlat klassifikatori (IFUT/OKED).",
+     "docsHint": "Davlat soliq qo‘mitasidan IFUT (OKED) kodlari ko‘rsatilgan ma’lumotnoma; Ustavdagi faoliyat turlari; TLM sifatida faoliyat yuritish to‘g‘risidagi hokimlik qarori yoki investitsiya kelishuvi (mavjud bo‘lsa).",
+     "docIds": [
+      "D01",
+      "D03"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "2.1",
+       "text": "Faoliyat turi",
+       "input": {
+        "kind": "text",
+        "placeholder": "Asosiy faoliyat turi (IFUT kodi bilan)"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "legal": "VMQ-633, 1-ilova, 4-band (masofa 3 km dan oshmasligi kerak); \"Avtomobil yo‘llari to‘g‘risida\"gi Qonun; \"Temir yo‘l transporti to‘g‘risida\"gi Qonun.",
+     "docsHint": "Masofalar ko‘rsatilgan situatsion reja (geodezik bog‘lash bilan), TLM bosh rejasi (genplan); yaqin temir yo‘l stansiyasi/avtomobil yo‘li nomi va indeksi to‘g‘risida Avtomobil yo‘llari qo‘mitasi yoki \"O‘zbekiston temir yo‘llari\" AJ ma’lumotnomasi.",
+     "docIds": [
+      "D08",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "3.1",
+       "text": "Temir yoʻl, avtomobil transport uzellari, xalqaro yoki davlat ahamiyatiga molik avtomobil yoʻllarigacha masofa",
+       "input": {
+        "kind": "number",
+        "unit": "km",
+        "max": 3,
+        "rule": "VMQ-633, 4-band: 3 km dan oshmasligi kerak"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "legal": "VMQ-633, 1-ilova, 4-band; Yer kodeksi; \"Muhofaza etiladigan tabiiy hududlar to‘g‘risida\"gi Qonun; \"Davlat kadastrlari to‘g‘risida\"gi Qonun.",
+     "docsHint": "Yer uchastkasining kadastr pasporti (yer toifasi va belgilangan maqsadi ko‘rsatilgan), ko‘chmas mulkka bo‘lgan huquq davlat ro‘yxatidan o‘tganligi to‘g‘risida ko‘chirma, yer ajratish to‘g‘risidagi hokim qarori yoki E-auksion bayonnomasi; Kadastr agentligi / Ekologiya vazirligi hududiy organining uchastka muhofaza etiladigan hudud va qishloq xo‘jaligi yerlari tarkibida emasligi to‘g‘risida ma’lumotnomasi.",
+     "docIds": [
+      "D04",
+      "D05",
+      "D06",
+      "D10"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "4.1",
+       "text": "Hudud aholi punktlari, qoʻriqlanadigan hududlar yoki qishloq xoʻjaligi yerlari sifatida koʻrsatilgan hududlardan tashqarida boʻlishi kerak",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "legal": "VMQ-633, 1-ilova, 4-band (yer uchastkasida boshqa faoliyat amalga oshirilmasligi); Yer kodeksi (yerdan maqsadli foydalanish).",
+     "docsHint": "Kadastr pasporti (belgilangan maqsadi), hududda joylashgan obyektlar eksplikatsiyasi, uchinchi shaxslarga berilgan ijara shartnomalari ro‘yxati (mavjud bo‘lsa), rahbarning kafolat xati.",
+     "docIds": [
+      "D04",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "5.1",
+       "text": "Hududda boshqa faoliyat turi amalga oshiriladimi?",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "legal": "VMQ-633, 1-ilova, 4-band (mintaqa/viloyatlar uchun tarqatish va yig‘ish markazi).",
+     "docsHint": "Oxirgi 12 oydagi yuk aylanmasi hisoboti (yo‘nalishlar va viloyatlar/mamlakatlar kesimida), mijozlar bilan tuzilgan logistika shartnomalari ro‘yxati, yuk oqimining 15 yillik prognozi.",
+     "docIds": [
+      "D11",
+      "D12"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "6.1",
+       "text": "TLM joylashuv joyiga koʻra mintaqadagi mamlakatlar yoki viloyatlar uchun tarqatish va yigʻish markazi sifatida ham xizmat koʻrsatish imkoniyatiga ega boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "legal": "VMQ-633, 1-ilova, 4-band (kamida bitta transport turi), 13-band.",
+     "docsHint": "Temir yo‘l kirish yo‘lidan foydalanish shartnomasi (\"O‘zbekiston temir yo‘llari\" AJ bilan), avtomobil yo‘llariga ulanish sxemasi, tashuvchilar bilan shartnomalar, aviatsiya/daryo transporti bo‘yicha shartnomalar (mavjud bo‘lsa).",
+     "docIds": [
+      "D12",
+      "D27"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "7.1",
+       "text": "TLM joylashgan hududda xizmat ko‘rsatuvchi transport turlari",
+       "input": {
+        "kind": "multi",
+        "options": [
+         "Avtomobil",
+         "Temir yo‘l",
+         "Havo",
+         "Daryo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "legal": "VMQ-633, 1-ilova, 2-bob; \"Atrof-muhitni muhofaza qilish to‘g‘risida\"gi Qonun; \"Ekologik ekspertiza to‘g‘risida\"gi Qonun; \"Energiyadan oqilona foydalanish to‘g‘risida\"gi Qonun; \"Qayta tiklanuvchi energiya manbalaridan foydalanish to‘g‘risida\"gi Qonun.",
+     "docsHint": "Davlat ekologik ekspertizasi xulosasi; energetik audit (energoaudit) xulosasi; quyosh panellari, issiqlik nasoslari, LED yoritish, elektr/gaz texnikasi bo‘yicha texnik pasportlar va xarid hujjatlari; qayta tiklanuvchi energiya qurilmalari elektr tarmog‘iga ulanganligi to‘g‘risida dalolatnoma.",
+     "docIds": [
+      "D13",
+      "D14"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "8.1",
+       "text": "Ekologik toza va energiya tejamkor vositalardan foydalanish darajasi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "legal": "VMQ-633, 1-ilova, 5-band, 14-band; Bojxona kodeksi (bojxona nazorati zonasi, vaqtincha saqlash va bojxona omborlari).",
+     "docsHint": "Bojxona nazorati zonasini tashkil etish to‘g‘risida hududiy bojxona boshqarmasining buyrug‘i/kelishuvi; bojxona nazorati zonasi chegaralari ko‘rsatilgan sxema (bojxona organi bilan kelishilgan); vaqtincha saqlash ombori / bojxona ombori egalari reyestriga kiritilganlik to‘g‘risidagi guvohnoma (mavjud bo‘lsa).",
+     "docIds": [
+      "D15",
+      "D16"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "9.1",
+       "text": "Xalqaro tlmda bojxona hududlarining ichki qismi, kirish va chiqish joylari hamda chegaralari bojxona maʼmuriyati nazorati ostida boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "legal": "VMQ-633, 1-ilova, 5-band; Shaharsozlik kodeksi; \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun; \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi; \"Mehnatni muhofaza qilish to‘g‘risida\"gi Qonun.",
+     "docsHint": "Texnik sozlik: bino va inshootlarni foydalanishga qabul qilish dalolatnomalari, texnik pasportlar (inventarizatsiya), bino/inshootlarning texnik holati bo‘yicha ekspert xulosasi; maxsus texnika va yuk ko‘tarish mexanizmlarining texnik pasportlari, davlat ro‘yxati (Sanoat xavfsizligi qo‘mitasi) va texnik ko‘rik dalolatnomalari.\nYong‘in/sanitariya/mehnat muhofazasi: Favqulodda vaziyatlar vazirligining yong‘in xavfsizligi talablariga muvofiqlik to‘g‘risidagi xulosasi; Sanitariya-epidemiologik osoyishtalik va jamoat salomatligi qo‘mitasi xulosasi; ish o‘rinlarini mehnat sharoitlari bo‘yicha attestatsiyadan o‘tkazish natijalari, mehnat muhofazasi bo‘yicha mas’ul shaxs tayinlangani to‘g‘risida buyruq, yo‘riqnomalar va instruktaj jurnallari.",
+     "docIds": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "10.1",
+       "text": "TLM hududida joylashgan bino va inshootlarni, maxsus texnika hamda uskunalarni texnik jihatdan sozligi",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "10.2",
+       "text": "Yongʻin xavfsizligini taʼminlash hamda mazkur hududda ishlovchilar uchun sanitariya- gigiyena normalari va qoidalariga rioya etilishi, hamda mehnat muhofazasini taʼminlashi holatlari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "legal": "VMQ-633, 1-ilova, 6-band (xalqaro TLM — kamida 4 ga, hududiy TLM — kamida 3 ga), 7-band; Yer kodeksi.",
+     "docsHint": "Yer uchastkasining kadastr pasporti (umumiy maydon), ko‘chmas mulk huquqi ro‘yxatdan o‘tganligi to‘g‘risida ko‘chirma, TLM bosh rejasi va hududlar eksplikatsiyasi.",
+     "docIds": [
+      "D04",
+      "D05",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "11.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²",
+        "minByType": {
+         "xalqaro": 40000,
+         "hududiy": 30000
+        },
+        "rule": "VMQ-633, 6-band: xalqaro — kamida 4 ga, hududiy — kamida 3 ga"
+       }
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "legal": "VMQ-633, 1-ilova, 6-band (xalqaro TLM uchun xorijiy mamlakatlarga to‘g‘ridan-to‘g‘ri yuk jo‘natish va qabul qilish imkoniyati); Bojxona kodeksi.",
+     "docsHint": "Oxirgi 12 oydagi eksport-import yuk jo‘natmalari bo‘yicha ma’lumot (bojxona deklaratsiyalari, CMR / SMGS yuk xatlari nusxalari), xorijiy kontragentlar bilan tuzilgan shartnomalar, xalqaro tashuvlar uchun ruxsatnomalar.",
+     "docIds": [
+      "D23",
+      "D12"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "12.1",
+       "text": "Xorijiy mamlakatlarga yukni toʻgʻridan- toʻgʻri joʻnatish va ulardan qabul qilish imkoniyati mavjudmi?",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "legal": "VMQ-633, 1-ilova, 4- va 6-bandlar (kamida bitta xalqaro va bitta davlat ahamiyatiga molik avtomobil yo‘li); \"Avtomobil yo‘llari to‘g‘risida\"gi Qonun.",
+     "docsHint": "Avtomobil yo‘llari qo‘mitasi hududiy boshqarmasidan yo‘l indeksi (M-, A-, 4R-) va TLMgacha masofa ko‘rsatilgan ma’lumotnoma; masofalar belgilangan situatsion reja.",
+     "docIds": [
+      "D09",
+      "D08"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "13.1",
+       "text": "Xalqaro ahamiyatidagi avtomobil yoʻllarigacha masofa",
+       "input": {
+        "kind": "number",
+        "unit": "km",
+        "max": 3,
+        "rule": "VMQ-633, 4-band: 3 km dan oshmasligi kerak"
+       }
+      },
+      {
+       "id": "13.2",
+       "text": "Davlat ahamiyatiga molik avtomobil yoʻllarigacha masofa",
+       "input": {
+        "kind": "number",
+        "unit": "km",
+        "max": 3,
+        "rule": "VMQ-633, 4-band: 3 km dan oshmasligi kerak"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maydon",
+   "title": "TLM maydoni tarkibi",
+   "condition": null,
+   "bands": [
+    {
+     "n": 14,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (ombor hududi maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; omborlarning texnik pasportlari; obyekt fotosuratlari.",
+     "docIds": [
+      "D07",
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "14.1",
+       "text": "Ombor hududi",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (transport vositalari to‘xtab turish joyi maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; obyekt fotosuratlari.",
+     "docIds": [
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "15.1",
+       "text": "Transport vositalari uchun toʻxtab turish joyi",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (terminal hududi va konteynerlarni saqlash joyi maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; terminal maydonchasi texnik pasporti; obyekt fotosuratlari.",
+     "docIds": [
+      "D07",
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "16.1",
+       "text": "Terminal hududi va konteynerlarni saqlash joyi",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (ma’muriy hudud maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; obyekt fotosuratlari.",
+     "docIds": [
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "17.1",
+       "text": "Maʼmuriy hudud",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (kirish va chiqish nazorat-o‘tkazish punkti maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; NO‘P binosi texnik pasporti; obyekt fotosuratlari.",
+     "docIds": [
+      "D07",
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "18.1",
+       "text": "Kirish va chiqish nazorat- oʻtkazish punkti",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "legal": "VMQ-633, 1-ilova, 7-band (TLM maydoni tarkibi, 15 yillik yuk oqimi prognozi asosida); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh reja (genplan) va hududlar eksplikatsiyasi (yashil hudud maydoni m² da ajratib ko‘rsatilgan), kadastr pasporti; ko‘kalamzorlashtirish loyihasi va daraxtlar inventarizatsiyasi dalolatnomasi; obyekt fotosuratlari.",
+     "docIds": [
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "19.1",
+       "text": "Yashil hudud",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xalqaro",
+   "title": "Xalqaro TLM: “Yagona darcha”, bojxona va aloqa",
+   "condition": "xalqaro",
+   "bands": [
+    {
+     "n": 20,
+     "legal": "VMQ-633, 1-ilova, 14-band (\"Yagona darcha\" tamoyili bo‘yicha maxsus joylar); Bojxona kodeksi; \"Banklar va bank faoliyati to‘g‘risida\"gi, \"Sug‘urta faoliyati to‘g‘risida\"gi, \"Veterinariya to‘g‘risida\"gi Qonunlar; o‘simliklar karantini, sanitariya-epidemiologiya, ekologiya va muvofiqlikni baholash sohasidagi qonunchilik.",
+     "docsHint": "Ma’muriy bino eksplikatsiyasi (har bir idora uchun ajratilgan xonalar ko‘rsatilgan); har bir tashkilot bilan tuzilgan ijara shartnomalari yoki kelishuv memorandumlari: temir yo‘l (\"O‘zbekiston temir yo‘llari\" AJ), bojxona (hududiy bojxona boshqarmasi), bank (filial/mini-bank ochish to‘g‘risida bank qarori), logistika (ekspeditorlik kompaniyalari), sug‘urta (litsenziyalangan sug‘urta tashkiloti), fitosanitariya laboratoriyasi (O‘simliklar karantini va himoyasi agentligi, laboratoriya akkreditatsiya attestati), veterinariya (Veterinariya va chorvachilikni rivojlantirish qo‘mitasi), sanitariya-epidemiologiya (SEO va JSQ), ekologiya (Ekologiya vazirligi), sertifikatlashtirish (akkreditatsiyalangan sertifikatlashtirish organi attestati); boshqa xizmatlar bo‘yicha shartnomalar; xonalar fotosuratlari.",
+     "docIds": [
+      "D24",
+      "D07"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "20.1",
+       "text": "Temir yoʻl",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.2",
+       "text": "Bojxona",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.3",
+       "text": "Bank",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.4",
+       "text": "Logistika",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.5",
+       "text": "Sugʻurta",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.6",
+       "text": "Fitosanitariya tezkor- laboratoriya",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.7",
+       "text": "Veterinariya",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.8",
+       "text": "Sanitariya- epidemiologik",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.9",
+       "text": "Ekologik",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.10",
+       "text": "Sertifikatlashtirish xizmatlarini",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "20.11",
+       "text": "Qonunchilikda taqiqlanmagan boshqa xizmatlarni",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ],
+     "title": "“Yagona darcha” tamoyili boʻyicha xizmatlar ko‘rsatuvchi vakolatli organ hamda idoralarni joylashtirish uchun maxsus joylar va xizmat xonalari"
+    },
+    {
+     "n": 21,
+     "legal": "VMQ-633, 1-ilova, 14-band (tovarlarni ko‘zdan kechirish joylari; videoma’lumotlarni oxirgi 90 kalendar kun saqlaydigan, tun-u kun ishlaydigan videokuzatuv bilan jihozlangan ko‘rik punktlari); Bojxona kodeksi.",
+     "docsHint": "Ko‘rik maydonchasi (joylari) bosh rejadagi joylashuvi va texnik pasporti; bojxona organi bilan kelishilgan ko‘rik joyi dalolatnomasi; videokuzatuv tizimi loyihasi, kameralar ro‘yxati, server/videoregistrator xotira hajmi hisob-kitobi (90 kun arxiv), tizimni ishga tushirish dalolatnomasi va arxivdan namunaviy ko‘chirma (skrinshot).",
+     "docIds": [
+      "D25",
+      "D15"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "21.1",
+       "text": "Tovarlarni koʻzdan kechirish, shu jumladan, bojxona koʻrigidan oʻtkazish joylari",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "21.2",
+       "text": "Tun- u kun rejimida ishlaydigan, oxirgi toʻqson kalendar kuni ichida sodir boʻlgan hodisalar haqidagi videomaʼlumotlarni saqlash imkonini beradigan videokuzatuv vositalari bilan jihozlangan transport vositalarini koʻrikdan oʻtkazish punktlari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "legal": "VMQ-633, 1-ilova, 14-band (bojxona nazorati hududlari to‘siqlari, maksimal intensiv yoritish va videokuzatuv); Bojxona kodeksi.",
+     "docsHint": "Bojxona nazorati zonasi to‘sig‘i sxemasi va qabul qilish dalolatnomasi; yoritish tizimi loyihasi (yoritilganlik hisob-kitobi, lyuks) va foydalanishga topshirish dalolatnomasi; videokuzatuv tizimi sxemasi (ko‘rik, kirish-chiqish va yuk ortish-tushirish joylarida kameralar joylashuvi); fotosuratlar.",
+     "docIds": [
+      "D15",
+      "D26",
+      "D25"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "22.1",
+       "text": "Bojxona nazoratini amalga oshirish joylariga begona shaxslarning kirishini istisno etish maqsadida bojxona nazorati hududlari toʻsiqlari mavjudligi",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "22.2",
+       "text": "Koʻrikdan oʻtkazish, kirish va chiqish, transport vositalariga (vositalaridan) yuk ortish (tushirish) joylarida maksimal intensiv yoritish hamda videokuzatuv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "legal": "VMQ-633, 1-ilova, 14-band (temir yo‘l orqali xizmat ko‘rsatuvchi TLM uchun ajratilgan temir yo‘llar va maxsus texnika); \"Temir yo‘l transporti to‘g‘risida\"gi Qonun; \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Temir yo‘l kirish yo‘lining texnik pasporti va mulk/ijara huquqini tasdiqlovchi hujjat; kirish yo‘lidan foydalanish (vagonlarni berish-olib ketish) shartnomasi; ortish-tushirish texnikasi (kran, richstaker, forklift va h.k.) ro‘yxati, texnik pasportlari, davlat ro‘yxatidan o‘tganligi va texnik ko‘rik dalolatnomalari.",
+     "docIds": [
+      "D27",
+      "D19"
+     ],
+     "condition": "xalqaro&temir",
+     "optional": false,
+     "items": [
+      {
+       "id": "23.1",
+       "text": "Temir yoʻl transportida xizmat koʻrsatuvchi TLM uchun vagonlarni (konteynerlarni) shakllantirish, qabul qilish, joʻnatish uchun ajratilgan temir yoʻllar",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "23.2",
+       "text": "Yuklarni ortish- tushirish ishlarini taʼminlovchi maxsus texnika va uskunalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "legal": "VMQ-633, 1-ilova, 15-band (daryo yo‘llariga ega xalqaro TLM); ichki suv yo‘llari va kemachilik sohasidagi qonunchilik.",
+     "docsHint": "Suv yo‘li/prichalning texnik pasporti va undan foydalanish huquqini tasdiqlovchi hujjat; kemalar davlat reyestrida ro‘yxatdan o‘tganlik guvohnomalari yoki kema egalari bilan shartnomalar; ortish-tushirish uskunalarining texnik pasportlari. (Daryo yo‘li bo‘lmasa — \"tegishli emas\" deb belgilanadi.)",
+     "docIds": [
+      "D28"
+     ],
+     "condition": "xalqaro&daryo",
+     "optional": false,
+     "items": [
+      {
+       "id": "24.1",
+       "text": "Daryo yoʻllariga ega boʻlgan xalqaro tlmlarda manyovrlar toʻsiqsiz amalga oshirilishi va yuk ortish- tushirish punktlariga kirish imkonini beruvchi suv yo‘llarining mavjudligi",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "24.2",
+       "text": "Yuk tashishlarni amalga oshirish imkonini beruvchi kemalar mavjudligi",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "24.3",
+       "text": "Ortish- tushirish uskunalar mavjud boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "legal": "VMQ-633, 1-ilova, 17-band (bojxona organlari va davlat idoralari o‘rtasida uzluksiz aloqa); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori/provayder bilan shartnoma (optik tola, zaxira kanal), tarmoq sxemasi, ulanish dalolatnomasi; bojxona organi bilan aloqa kanali tashkil etilgani to‘g‘risida kelishuv.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "25.1",
+       "text": "Bojxona organlari va tegishli davlat idoralari oʻrtasida oʻzaro uzluksiz barqaror aloqani taʼminlaydigan aloqa tizimi (shu jumladan, telekommunikatsiya infratuzilmasi)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "legal": "VMQ-633, 1-ilova, 17-band (davlat raqam belgilarini aniqlash va elektron hisobga olish tizimi, Bojxona qo‘mitasi axborot tizimiga integratsiya); \"Elektron hukumat to‘g‘risida\"gi Qonun; \"Shaxsga doir ma’lumotlar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Tizim yetkazib beruvchi bilan shartnoma va ishga tushirish dalolatnomasi; Bojxona qo‘mitasi bilan axborot almashinuvi (integratsiya) to‘g‘risida kelishuv yoki integratsiya amalga oshirilgani to‘g‘risida dalolatnoma/xat; tizim interfeysidan namunaviy ko‘chirma.",
+     "docIds": [
+      "D30"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "26.1",
+       "text": "Iqtisodiyot va moliya vazirligi huzuridagi Bojxona qoʻmitasi axborot tizimiga integratsiya qilingan, avtotransport vositalari davlat raqami belgilarini aniqlash va elektron hisobga olish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jihozlash",
+   "title": "Jihozlashga doir talablar",
+   "condition": null,
+   "bands": [
+    {
+     "n": 27,
+     "legal": "VMQ-633, 1-ilova, 8-band (TLM maydoni tashqi hududdan yaxlit to‘siq bilan ajratilishi).",
+     "docsHint": "Perimetr to‘sig‘i ko‘rsatilgan bosh reja (uzunligi, turi, balandligi), to‘siqni qurish/qabul qilish dalolatnomasi, fotosuratlar.",
+     "docIds": [
+      "D31",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "27.1",
+       "text": "TLM maydoni toʻliq tarzda tashqi hududdan yaxlit toʻsiq bilan ajratilgan boʻlishi zarur",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "legal": "VMQ-633, 1-ilova, 9-band (kirish va ichki yo‘llar, manyovr imkoniyati); Shaharsozlik kodeksi.",
+     "docsHint": "Bosh rejadagi transport harakati sxemasi (kirish va ichki yo‘llar, burilish radiuslari), yo‘llarning texnik pasporti yoki qabul qilish dalolatnomasi, fotosuratlar.",
+     "docIds": [
+      "D32"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "28.1",
+       "text": "Tlmda transport vositalari uchun manyovrlarni toʻsiqsiz amalga oshirish va yuk ortish- tushirish punktlari joyiga borish uchun oʻtish yoʻllari",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "28.2",
+       "text": "Transport vositalarining erkin harakatlanishini ta’minlovchi kirish yoʻllari",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "28.3",
+       "text": "Oson manyovr qilish, yuk tushirish va ortish joylariga kirish imkonini taʼminlovchi ichki yoʻllar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 29,
+     "legal": "VMQ-633, 1-ilova, 9-band (yuk avtomobillari to‘xtash joyi, favqulodda vaziyatlar uchun qo‘shimcha chiqish yo‘li); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "To‘xtash joyi sig‘imi (mashina-o‘rin) ko‘rsatilgan bosh reja va kunlik kirib-chiqadigan transport soni bo‘yicha ma’lumot (NO‘P hisobi); evakuatsiya/qo‘shimcha chiqish yo‘li ko‘rsatilgan sxema, FVV bilan kelishilgan evakuatsiya rejasi.",
+     "docIds": [
+      "D07",
+      "D33"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "29.1",
+       "text": "Tlmlar hududiga kiruvchi va chiquvchi avtotransport vositalari soniga bogʻliq holda yuk avtomobillari toʻxtab turish joyi",
+       "input": {
+        "kind": "yesno"
+       }
+      },
+      {
+       "id": "29.2",
+       "text": "Favqulodda vaziyatlarda transport vositalarining hududdan chiqishini taʼminlash uchun qoʻshimcha chiqish yoʻli mavjudligi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "legal": "VMQ-633, 1-ilova, 10-band (nazorat yo‘laklari kengligi kamida 3,5 m).",
+     "docsHint": "Nazorat yo‘laklari o‘lchamlari ko‘rsatilgan bosh reja yoki ijro chizmasi, o‘lchov dalolatnomasi, fotosurat.",
+     "docIds": [
+      "D32"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "30.1",
+       "text": "Yuk avtotransport vositalari harakati uchun nazorat yoʻlaklarining kengligi (kamida 3,5 metr boʻlishi lozim)",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 3.5,
+        "rule": "VMQ-633, 10-band: kamida 3,5 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 31,
+     "legal": "VMQ-633, 1-ilova, 11-band (katta o‘lchamli, og‘ir vaznli va maxsus yuklar uchun har bir yo‘nalishda kamida 4,5 m yo‘lak).",
+     "docsHint": "Yo‘lak kengligi ko‘rsatilgan ijro chizmasi va o‘lchov dalolatnomasi; katta o‘lchamli yuklarga xizmat ko‘rsatilishini tasdiqlovchi shartnomalar (mavjud bo‘lsa).",
+     "docIds": [
+      "D32"
+     ],
+     "condition": "katta_yuk",
+     "optional": false,
+     "items": [
+      {
+       "id": "31.1",
+       "text": "Katta oʻlchamli, ogʻir vaznli va maxsus yuklarga xizmat koʻrsatish nazarda tutilgan boʻlsa, yuklarning oʻtishini taʼminlash maqsadida har bir yoʻnalish uchun kengligi kamida 4,5 metr boʻlgan harakatlanish yoʻlagi koʻzda tutilganligi",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 4.5,
+        "rule": "VMQ-633, 11-band: kamida 4,5 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "legal": "VMQ-633, 1-ilova, 12-band (xizmat ko‘rsatish obyektlari, ixtiyoriy).",
+     "docsHint": "Har bir obyekt (ovqatlanish, dam olish, tibbiy punkt, mehmonxona, bank terminali, valyuta ayirboshlash, pochta/kuryer) bo‘yicha ijara shartnomasi yoki faoliyat ruxsatnomasi, joylashuv sxemasi, fotosuratlar.",
+     "docIds": [
+      "D34"
+     ],
+     "condition": null,
+     "optional": true,
+     "items": [
+      {
+       "id": "32.1",
+       "text": "Tlmda xizmat koʻrsatish obyektlarini (ovqatlanish punktlari, dam olish va tibbiy xizmat koʻrsatish joylari, mehmonxonalar, bank terminallari, valyuta ayriboshlash shoxobchalari, pochta hamda kuryerlik joʻnatmalari punktlari va boshqa obyektlar) mavjudligi (ixtiyoriy)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "texnik",
+   "title": "Texnik ta’minot",
+   "condition": null,
+   "bands": [
+    {
+     "n": 33,
+     "legal": "VMQ-633, 1-ilova, 13-band (yerusti transport vositalari uchun kirish yo‘llari); \"Avtomobil yo‘llari to‘g‘risida\"gi Qonun.",
+     "docsHint": "Kirish yo‘lining umumiy foydalanishdagi yo‘lga ulanishi bo‘yicha Avtomobil yo‘llari qo‘mitasi bilan kelishuv/texnik shartlar, kirish yo‘li texnik pasporti, temir yo‘l kirish yo‘li hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D09",
+      "D27"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "33.1",
+       "text": "Bir yoki bir nechta turdagi yerusti transport vositalari uchun kirish yoʻllari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "legal": "VMQ-633, 1-ilova, 13-band (transport vositalarining kirish-chiqishini avtomatlashtirilgan nazorat qilish tizimi).",
+     "docsHint": "Tizim (shlagbaum, raqam taniydigan kamera, dasturiy ta’minot) yetkazib berish va o‘rnatish shartnomasi, ishga tushirish dalolatnomasi, tizimdan namunaviy hisobot.",
+     "docIds": [
+      "D35"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "34.1",
+       "text": "Transport vositalarining hududga kirishini (chiqishini) avtomatlashtirilgan tarzda nazorat qilish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 35,
+     "legal": "VMQ-633, 1-ilova, 13-band (tovarlar va transport vositalarini avtomatlashtirilgan hisobga olish tizimi; WMS/TOS).",
+     "docsHint": "WMS (ombor boshqaruvi) / TOS (terminal boshqaruvi) dasturiy ta’minotiga litsenziya yoki shartnoma, joriy etish dalolatnomasi, tizimdan namunaviy hisobot.",
+     "docIds": [
+      "D36"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "35.1",
+       "text": "Tovarlar va transport vositalarini avtomatlashtirilgan tarzda hisobga olish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "legal": "VMQ-633, 1-ilova, 13-band; \"Metrologiya to‘g‘risida\"gi Qonun (o‘lchash vositalarini davlat metrologiya nazorati).",
+     "docsHint": "Tarozilarning texnik pasportlari, O‘zbekiston milliy metrologiya instituti (yoki vakolatli organ) tomonidan berilgan amaldagi qiyoslash (poverka) guvohnomalari, o‘lchash vositasi turini tasdiqlash sertifikati.",
+     "docIds": [
+      "D37"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "36.1",
+       "text": "Saqlanadigan tovarlar va transport vositalarining xususiyatlariga mos keladigan belgilangan tartibda davlat metrologiya nazoratidan oʻtgan vazn oʻlchash uskunalari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 37,
+     "legal": "VMQ-633, 1-ilova, 13-band; \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Yong‘in va qo‘riqlash signalizatsiyasi loyihasi, montaj va foydalanishga topshirish dalolatnomasi, texnik xizmat ko‘rsatish shartnomasi (litsenziyali tashkilot bilan), qo‘riqlash shartnomasi, FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "37.1",
+       "text": "Yongʻin xavfsizligi va qoʻriqlash ogohlantiruvchi tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "legal": "VMQ-633, 1-ilova, 13-band; \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Ortish-tushirish va yukka ishlov berish uskunalari ro‘yxati, texnik pasportlari, davlat ro‘yxatidan o‘tganlik (yuk ko‘tarish kranlari uchun) va texnik ko‘rik dalolatnomalari, operatorlar guvohnomalari.",
+     "docIds": [
+      "D19"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "38.1",
+       "text": "Yuk ortish- tushirish ishlarini va yuklarga ishlov berish operatsiyalarini amalga oshiruvchi tizim va uskunalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 39,
+     "legal": "VMQ-633, 1-ilova, 13-band (ichki aloqa vositalari).",
+     "docsHint": "Ichki aloqa tizimi (ratsiya, IP-telefoniya, LAN) sxemasi, uskunalar ro‘yxati va xarid hujjatlari; radiochastotalardan foydalanish ruxsatnomasi (ratsiyalar uchun).",
+     "docIds": [
+      "D40"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "39.1",
+       "text": "Ichki aloqa vositalari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "legal": "VMQ-633, 1-ilova, 13-band (drenaj tizimi); Shaharsozlik kodeksi.",
+     "docsHint": "Drenaj/yomg‘ir suvi oqizish tizimi loyihasi va ijro chizmasi, qabul qilish dalolatnomasi.",
+     "docIds": [
+      "D41"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "40.1",
+       "text": "Drenaj tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 41,
+     "legal": "VMQ-633, 1-ilova, 13-band (tashqi va ichki sun’iy yoritish).",
+     "docsHint": "Tashqi va ichki yoritish loyihasi (yoritilganlik hisob-kitobi), elektr montaj ishlarini qabul qilish dalolatnomasi, tungi fotosuratlar.",
+     "docIds": [
+      "D26"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "41.1",
+       "text": "Tashqi va ichki sunʼiy yoritish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "legal": "VMQ-633, 1-ilova, 13-band (zaxira elektr ta’minoti); \"Elektr energetikasi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Dizel-generator/UPS texnik pasporti, ulanish sxemasi va ishga tushirish dalolatnomasi; elektr tarmoqlariga ulanish texnik shartlari va balans tegishliligi dalolatnomasi; ikkinchi ta’minot manbai (mavjud bo‘lsa) hujjatlari.",
+     "docIds": [
+      "D42"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "42.1",
+       "text": "Elektr energiyasi bilan uzluksiz taʼminlash uchun zaxira elektr taʼminoti tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor",
+   "title": "TLM omborlari",
+   "condition": null,
+   "bands": [
+    {
+     "n": 43,
+     "legal": "VMQ-633, 1-ilova, 18-band (ombor turlari: bojxona, erkin, umumiy foydalanishdagi; oddiy va sovutgichli; ochiq, yarim ochiq, yopiq), 19-band (toifalar), 20–21-bandlar; Bojxona kodeksi.",
+     "docsHint": "Har bir ombor bo‘yicha texnik pasport (inventarizatsiya), omborlar ro‘yxati (turi, toifasi, maydoni, sig‘imi); bojxona ombori / erkin ombor egalari reyestriga kiritilganlik to‘g‘risida guvohnoma (mavjud bo‘lsa).",
+     "docIds": [
+      "D18",
+      "D16"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "43.1",
+       "text": "Mavjud omborlar turi",
+       "input": {
+        "kind": "multi",
+        "options": [
+         "Bojxona ombori",
+         "Erkin ombor",
+         "Umumiy foydalanishdagi",
+         "Oddiy",
+         "Sovutgichli",
+         "Ochiq",
+         "Yarim ochiq",
+         "Yopiq"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-aplus",
+   "title": "“A+” toifadagi ombor",
+   "condition": "ombor:A+",
+   "bands": [
+    {
+     "n": 44,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "44.1",
+       "text": "Yengil metall konstruksiyalaridan qurilgan bir qavatli zamonaviy ombor binosi, toʻrtburchak shaklida ustunlarsiz yoki har 12 metrda oʻrnatilgan ustunlar bilan, konstruksiya ustunlari orasida kamida 24 metrlik masofa",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 45,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Pol konstruksiyasi va yuklanishga hisob (t/m²) ko‘rsatilgan loyiha yoki pol sinovi bo‘yicha laboratoriya xulosasi, changga qarshi qoplama bo‘yicha ijro hujjatlari.",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "45.1",
+       "text": "Changga qarshi qoplamali silliq beton pol, yuklanish yerdan 1,20 m balandlikda kamida 5 t/m2",
+       "input": {
+        "kind": "number",
+        "unit": "t/m²",
+        "min": 5,
+        "rule": "Pol yuklanishi kamida 5 t/m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Ombor kesimi (razrez) ko‘rsatilgan loyiha/texnik pasport (ichki balandlik), stellaj uskunalari loyihasi va xarid hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "46.1",
+       "text": "Shift balandligi kamida 13 metr, koʻp qavatli (6- 7 qavat) stellaj uskunasini oʻrnatish imkoniyati",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 13,
+        "rule": "Shift balandligi kamida 13 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 47,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "47.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash signalizatsiyasi va videokuzatuv tizimi loyihasi, kameralar ro‘yxati, ishga tushirish dalolatnomasi, qo‘riqlash shartnomasi.",
+     "docIds": [
+      "D25",
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "48.1",
+       "text": "Qoʻriqlash va videokuzatuv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 49,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); \"Elektr energetikasi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Transformator podstansiyasi va issiqlik uzeli (qozonxona) texnik pasportlari, balans tegishliligi dalolatnomasi, tarmoqqa ulanish texnik shartlari.",
+     "docIds": [
+      "D42"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "49.1",
+       "text": "Avtonom elektr podstansiyasi va issiqlik uzeli",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Darvozalar soni va ombor maydoniga nisbati ko‘rsatilgan reja, avtomatlashtirilgan darvozalar (dok-leveller) texnik pasportlari va o‘rnatish dalolatnomasi.",
+     "docIds": [
+      "D18",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "50.1",
+       "text": "Balandligi nazorat qilinadigan avtomatlashgan darvozalarni oʻz ichiga olgan yuk ortish- tushirish maydonlarining yetarli miqdori (500 m2 ga kamida 1 ta)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 51,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "51.1",
+       "text": "Yuk va yengil avtotransport vositalari toʻxtab turishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "52.1",
+       "text": "Yuk avtotransport vositalari manyovrlarini amalga oshirishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 53,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun (saqlash sharoitlari).",
+     "docsHint": "Iqlim nazorati/sovutish uskunalari texnik pasportlari, harorat monitoringi tizimi va harorat qayd etish jurnali (oxirgi 3 oy).",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "53.1",
+       "text": "Nazorat qilinadigan harorat rejimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 54,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi.",
+     "docsHint": "Yordamchi xonalar (hojatxona, dush, kiyim almashtirish) ko‘rsatilgan qavat rejasi/eksplikatsiya, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D21"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "54.1",
+       "text": "Yordamchi xonalar (hojatxonalar, dush, xodimlar uchun kiyim almashtirish xonalari)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 55,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); Mehnat kodeksi; \"Shaxsga doir ma’lumotlar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Kirishni nazorat qilish va boshqarish tizimi (SKUD) shartnomasi, ishga tushirish dalolatnomasi, tizimdan namunaviy hisobot (davomat tabeli).",
+     "docIds": [
+      "D45"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "55.1",
+       "text": "Xodimlarni hisobga olish va ularning kirib- chiqishini nazorat qilish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "56.1",
+       "text": "Optik tolali telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 57,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari. Professional boshqaruv tizimini tasdiqlovchi hujjatlar: WMS litsenziyasi/shartnomasi, boshqaruv tuzilmasi va lavozim yo‘riqnomalari.",
+     "docIds": [
+      "D39",
+      "D36"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "57.1",
+       "text": "Toʻsiqlar bilan oʻralgan va tun- u kun qoʻriqlanadigan, yoritilgan obodonlashtirilgan hudud; Professional boshqaruv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor).",
+     "docsHint": "Logistika operatori bilan shartnoma (yoki o‘z xodimlari bo‘lsa — shtat jadvali, diplom/sertifikatlar, ish tajribasi), 3PL/2PL xizmatlar ko‘rsatilganini tasdiqlovchi mijozlar shartnomalari; boshqaruv tizimi (WMS) hujjatlari.",
+     "docIds": [
+      "D46"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "58.1",
+       "text": "Tajribali logist yoki xizmat koʻrsatuvchi operator (3PL operator);",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 59,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"a\" kichik bandi (\"A+\" toifadagi ombor); \"Temir yo‘l transporti to‘g‘risida\"gi Qonun.",
+     "docsHint": "Omborga olib boruvchi temir yo‘l kirish yo‘lining texnik pasporti va undan foydalanish shartnomasi.",
+     "docIds": [
+      "D27"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "59.1",
+       "text": "Temir yoʻl kirish yoʻlagi boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "legal": "VMQ-633, 1-ilova, 22-band; Bojxona kodeksi (bojxona omborlari, bojxona ombori egalari reyestri).",
+     "docsHint": "Bojxona ombori egalari reyestriga kiritilganlik to‘g‘risida guvohnoma (Bojxona qo‘mitasi), umumiy foydalanishdagi ombor texnik pasporti va xizmat ko‘rsatish shartnomasi namunasi.",
+     "docIds": [
+      "D16",
+      "D18"
+     ],
+     "condition": "xalqaro",
+     "optional": false,
+     "items": [
+      {
+       "id": "60.1",
+       "text": "Xalqaro transport- logistika markazlari hududida oʻzbekiston Respublikasi bojxona qonunchiligi talablariga muvofiq bojxona omborlari va umumiy foydalanishdagi omborlar mavjud boʻlishini lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-a",
+   "title": "“A” toifadagi ombor",
+   "condition": "ombor:A",
+   "bands": [
+    {
+     "n": 61,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Ombor texnik pasporti (inventarizatsiya), kadastr pasporti — ombor maydoni (m²).",
+     "docIds": [
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "61.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "62.1",
+       "text": "Yengil metall konstruksiyalardan qurilgan bir qavatli zamonaviy ombor binosi, toʻrtburchak shaklida ustunlarsiz yoki kamida har 9 metrda oʻrnatilgan ustunlar bilan, konstruksiya ustunlari orasida kamida 24 metrlik masofa",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 63,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Pol konstruksiyasi va yuklanishga hisob (t/m²) ko‘rsatilgan loyiha yoki pol sinovi bo‘yicha laboratoriya xulosasi, changga qarshi qoplama bo‘yicha ijro hujjatlari.",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "63.1",
+       "text": "Changga qarshi qoplamali silliq beton pol, yuklanish yerdan 1,20 m balandlikda kamida 5 t/m2",
+       "input": {
+        "kind": "number",
+        "unit": "t/m²",
+        "min": 5,
+        "rule": "Pol yuklanishi kamida 5 t/m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 64,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Ombor kesimi (razrez) ko‘rsatilgan loyiha/texnik pasport (ichki balandlik), stellaj uskunalari loyihasi va xarid hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "64.1",
+       "text": "Shift balandligi kamida 10 metr, koʻp qavatli stellaj uskunasini oʻrnatish imkoniyati",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 10,
+        "rule": "Shift balandligi kamida 10 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 65,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi.",
+     "docsHint": "Avtomatik yong‘in signalizatsiyasi va o‘t o‘chirish tizimi loyihasi, foydalanishga topshirish dalolatnomasi, texnik xizmat shartnomasi (litsenziyali tashkilot), FVV xulosasi. Yordamchi xonalar (hojatxona, dush, kiyim almashtirish) ko‘rsatilgan qavat rejasi/eksplikatsiya, fotosuratlar.",
+     "docIds": [
+      "D38",
+      "D20",
+      "D18",
+      "D21"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "65.1",
+       "text": "Yordamchi xonalar (hojatxonalar, dush, xodimlar uchun kiyim almashtirish xonalari); Yongʻin avtomatikasi tizimlari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 66,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "66.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 67,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Darvozalar soni va ombor maydoniga nisbati ko‘rsatilgan reja, avtomatlashtirilgan darvozalar (dok-leveller) texnik pasportlari va o‘rnatish dalolatnomasi.",
+     "docIds": [
+      "D18",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "67.1",
+       "text": "Balandligi nazorat qilinadigan avtomatlashgan darvozalarni oʻz ichiga olgan yuk ortish- tushirish maydonlarining yetarli miqdori (700 m2 ga kamida 1 ta)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 68,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "68.1",
+       "text": "Yuk va yengil avtotransport vositalari toʻxtab turishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "69.1",
+       "text": "Yuk avtotransport vositalari manyovrlarini amalga oshirishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 70,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash signalizatsiyasi va videokuzatuv tizimi loyihasi, kameralar ro‘yxati, ishga tushirish dalolatnomasi, qo‘riqlash shartnomasi.",
+     "docIds": [
+      "D25",
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "70.1",
+       "text": "Qoʻriqlash va videokuzatuv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 71,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun (saqlash sharoitlari).",
+     "docsHint": "Iqlim nazorati/sovutish uskunalari texnik pasportlari, harorat monitoringi tizimi va harorat qayd etish jurnali (oxirgi 3 oy).",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "71.1",
+       "text": "Nazorat qilinadigan harorat rejimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 72,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "72.1",
+       "text": "Optik tolali telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 73,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari. Professional boshqaruv tizimini tasdiqlovchi hujjatlar: WMS litsenziyasi/shartnomasi, boshqaruv tuzilmasi va lavozim yo‘riqnomalari.",
+     "docIds": [
+      "D39",
+      "D36"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "73.1",
+       "text": "Toʻsiqlar bilan oʻralgan va tun- u kun qoʻriqlanadigan, yoritilgan obodonlashtirilgan hudud; Professional boshqaruv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 74,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor).",
+     "docsHint": "Logistika operatori bilan shartnoma (yoki o‘z xodimlari bo‘lsa — shtat jadvali, diplom/sertifikatlar, ish tajribasi), 3PL/2PL xizmatlar ko‘rsatilganini tasdiqlovchi mijozlar shartnomalari; boshqaruv tizimi (WMS) hujjatlari.",
+     "docIds": [
+      "D46"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "74.1",
+       "text": "Tajribali logist yoki xizmat koʻrsatuvchi operator (3PL operator)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 75,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); Mehnat kodeksi; \"Shaxsga doir ma’lumotlar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Kirishni nazorat qilish va boshqarish tizimi (SKUD) shartnomasi, ishga tushirish dalolatnomasi, tizimdan namunaviy hisobot (davomat tabeli).",
+     "docIds": [
+      "D45"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "75.1",
+       "text": "Xodimlarni hisobga olish va ularning kirib- chiqishini nazorat qilish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 76,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); \"Elektr energetikasi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Transformator podstansiyasi va issiqlik uzeli (qozonxona) texnik pasportlari, balans tegishliligi dalolatnomasi, tarmoqqa ulanish texnik shartlari.",
+     "docIds": [
+      "D42"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "76.1",
+       "text": "Avtonom elektr podstansiyasi va issiqlik uzeli",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 77,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"b\" kichik bandi (\"A\" toifadagi ombor); \"Temir yo‘l transporti to‘g‘risida\"gi Qonun.",
+     "docsHint": "Omborga olib boruvchi temir yo‘l kirish yo‘lining texnik pasporti va undan foydalanish shartnomasi.",
+     "docIds": [
+      "D27"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "77.1",
+       "text": "Temir yoʻl kirish yoʻlagi boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-bplus",
+   "title": "“B+” toifadagi ombor",
+   "condition": "ombor:B+",
+   "bands": [
+    {
+     "n": 78,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Ombor texnik pasporti (inventarizatsiya), kadastr pasporti — ombor maydoni (m²).",
+     "docIds": [
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "78.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 79,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "79.1",
+       "text": "Yangi qurilgan yoki rekonstruksiya qilingan bir qavatli ombor binosi, toʻrtburchak shaklida",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 80,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Pol konstruksiyasi va yuklanishga hisob (t/m²) ko‘rsatilgan loyiha yoki pol sinovi bo‘yicha laboratoriya xulosasi, changga qarshi qoplama bo‘yicha ijro hujjatlari.",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "80.1",
+       "text": "Changga qarshi qoplamali silliq beton pol, yuklanish yerdan 1,20 m balandlikda kamida 5 t/m2",
+       "input": {
+        "kind": "number",
+        "unit": "t/m²",
+        "min": 5,
+        "rule": "Pol yuklanishi kamida 5 t/m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 81,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Ombor kesimi (razrez) ko‘rsatilgan loyiha/texnik pasport (ichki balandlik), stellaj uskunalari loyihasi va xarid hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "81.1",
+       "text": "Shift balandligi kamida 8 metr",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 8,
+        "rule": "Shift balandligi kamida 8 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 82,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi.",
+     "docsHint": "Yordamchi xonalar (hojatxona, dush, kiyim almashtirish) ko‘rsatilgan qavat rejasi/eksplikatsiya, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D21"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "82.1",
+       "text": "Yordamchi xonalar (hojatxonalar, dush, xodimlar uchun kiyim almashtirish xonalari)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 83,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Avtomatik yong‘in signalizatsiyasi va o‘t o‘chirish tizimi loyihasi, foydalanishga topshirish dalolatnomasi, texnik xizmat shartnomasi (litsenziyali tashkilot), FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "83.1",
+       "text": "Yongʻin avtomatikasi tizimlari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 84,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "84.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 85,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Pandus ko‘rsatilgan ijro chizmasi, qabul qilish dalolatnomasi, fotosurat.",
+     "docIds": [
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "85.1",
+       "text": "Yukni transport vositalariga ortish yoki undan tushirish uchun pandus",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 86,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "86.1",
+       "text": "Yuk va yengil avtotransport vositalari toʻxtab turishi va manyovr amalga oshirishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 87,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun (saqlash sharoitlari).",
+     "docsHint": "Iqlim nazorati/sovutish uskunalari texnik pasportlari, harorat monitoringi tizimi va harorat qayd etish jurnali (oxirgi 3 oy).",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "87.1",
+       "text": "Nazorat qilinadigan harorat rejimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 88,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Darvozalar soni va ombor maydoniga nisbati ko‘rsatilgan reja, avtomatlashtirilgan darvozalar (dok-leveller) texnik pasportlari va o‘rnatish dalolatnomasi.",
+     "docIds": [
+      "D18",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "88.1",
+       "text": "Balandligi nazorat qilinadigan avtomatlashgan darvozalarni oʻz ichiga olgan yuk ortish- tushirish maydonlarining yetarli miqdori (1000 m2 ga kamida 1 ta);",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 89,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "89.1",
+       "text": "Optik tolali telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 90,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari.",
+     "docIds": [
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "90.1",
+       "text": "Toʻsiqlar bilan oʻralgan va tun- u kun qoʻriqlanadigan, yoritilgan obodonlashtirilgan hudud",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 91,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Professional boshqaruv tizimini tasdiqlovchi hujjatlar: WMS litsenziyasi/shartnomasi, boshqaruv tuzilmasi va lavozim yo‘riqnomalari.",
+     "docIds": [
+      "D36"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "91.1",
+       "text": "Professional boshqaruv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 92,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor).",
+     "docsHint": "Logistika operatori bilan shartnoma (yoki o‘z xodimlari bo‘lsa — shtat jadvali, diplom/sertifikatlar, ish tajribasi), 3PL/2PL xizmatlar ko‘rsatilganini tasdiqlovchi mijozlar shartnomalari; boshqaruv tizimi (WMS) hujjatlari.",
+     "docIds": [
+      "D46"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "92.1",
+       "text": "Tajribali xizmat koʻrsatuvchi operator (2PL operator)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 93,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); Mehnat kodeksi; \"Shaxsga doir ma’lumotlar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Kirishni nazorat qilish va boshqarish tizimi (SKUD) shartnomasi, ishga tushirish dalolatnomasi, tizimdan namunaviy hisobot (davomat tabeli).",
+     "docIds": [
+      "D45"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "93.1",
+       "text": "Xodimlarni hisobga olish va ularning kirib- chiqishini nazorat qilish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 94,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"v\" kichik bandi (\"B+\" toifadagi ombor); \"Elektr energetikasi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Transformator podstansiyasi va issiqlik uzeli (qozonxona) texnik pasportlari, balans tegishliligi dalolatnomasi, tarmoqqa ulanish texnik shartlari.",
+     "docIds": [
+      "D42"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "94.1",
+       "text": "Avtonom elektr podstansiyasi va issiqlik uzeli boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-b",
+   "title": "“B” toifadagi ombor",
+   "condition": "ombor:B",
+   "bands": [
+    {
+     "n": 95,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor).",
+     "docsHint": "Ombor texnik pasporti (inventarizatsiya), kadastr pasporti — ombor maydoni (m²).",
+     "docIds": [
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "95.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 96,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "96.1",
+       "text": "Yangi qurilgan yoki rekonstruksiya qilingan bir yoki ikki qavatli toʻrtburchak shaklida ombor binosi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 97,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Yuk liftlari texnik pasportlari (yuk ko‘tarish quvvati), davlat ro‘yxatidan o‘tganligi va texnik ko‘rik dalolatnomalari.",
+     "docIds": [
+      "D43",
+      "D17",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "97.1",
+       "text": "Ikki qavatli bino boʻlganda - kamida 3 tonna (2000 m2 ga kamida 1 dona) yuk koʻtarish quvvatiga ega yetarli miqdorda yuk liftlari/koʻtaruvchi uskunalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 98,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Ombor kesimi (razrez) ko‘rsatilgan loyiha/texnik pasport (ichki balandlik), stellaj uskunalari loyihasi va xarid hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "98.1",
+       "text": "Shift balandligi kamida 6 metr",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 6,
+        "rule": "Shift balandligi kamida 6 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 99,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Pol konstruksiyasi va yuklanishga hisob (t/m²) ko‘rsatilgan loyiha yoki pol sinovi bo‘yicha laboratoriya xulosasi, changga qarshi qoplama bo‘yicha ijro hujjatlari.",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "99.1",
+       "text": "Asfalt yoki beton, changga qarshi qoplamasiz pol",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 100,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi.",
+     "docsHint": "Yordamchi xonalar (hojatxona, dush, kiyim almashtirish) ko‘rsatilgan qavat rejasi/eksplikatsiya, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D21"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "100.1",
+       "text": "Yordamchi xonalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 101,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "101.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 102,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Avtomatik yong‘in signalizatsiyasi va o‘t o‘chirish tizimi loyihasi, foydalanishga topshirish dalolatnomasi, texnik xizmat shartnomasi (litsenziyali tashkilot), FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "102.1",
+       "text": "Yongʻindan ogohlantiruvchi va oʻt oʻchirish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 103,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari.",
+     "docIds": [
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "103.1",
+       "text": "Hudud perimetri boʻylab qoʻriqlash xizmati",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 104,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "104.1",
+       "text": "Telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 105,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash signalizatsiyasi va videokuzatuv tizimi loyihasi, kameralar ro‘yxati, ishga tushirish dalolatnomasi, qo‘riqlash shartnomasi.",
+     "docIds": [
+      "D25",
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "105.1",
+       "text": "Qoʻriqlash signalizatsiyasi va videokuzatuv tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 106,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Isitish tizimi loyihasi va qabul qilish dalolatnomasi, qozonxona/issiqlik manbai pasporti.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "106.1",
+       "text": "Isitish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 107,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor).",
+     "docsHint": "Pandus ko‘rsatilgan ijro chizmasi, qabul qilish dalolatnomasi, fotosurat.",
+     "docIds": [
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "107.1",
+       "text": "Yukni transport vositalariga ortish yoki undan tushirish uchun pandus",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 108,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); Mehnat kodeksi; \"Shaxsga doir ma’lumotlar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Kirishni nazorat qilish va boshqarish tizimi (SKUD) shartnomasi, ishga tushirish dalolatnomasi, tizimdan namunaviy hisobot (davomat tabeli).",
+     "docIds": [
+      "D45"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "108.1",
+       "text": "Xodimlarni hisobga olish va ularning kirib- chiqishini nazorat qilish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 109,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"g\" kichik bandi (\"B\" toifadagi ombor); \"Elektr energetikasi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Transformator podstansiyasi va issiqlik uzeli (qozonxona) texnik pasportlari, balans tegishliligi dalolatnomasi, tarmoqqa ulanish texnik shartlari.",
+     "docIds": [
+      "D42"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "109.1",
+       "text": "Avtonom elektr podstansiyasi va issiqlik uzeli boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-s",
+   "title": "“S” toifadagi ombor",
+   "condition": "ombor:S",
+   "bands": [
+    {
+     "n": 110,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "110.1",
+       "text": "Ishlab chiqarish binosi yoki isitiladigan angar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 111,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor).",
+     "docsHint": "Ombor texnik pasporti (inventarizatsiya), kadastr pasporti — ombor maydoni (m²).",
+     "docIds": [
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "111.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 112,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Ombor kesimi (razrez) ko‘rsatilgan loyiha/texnik pasport (ichki balandlik), stellaj uskunalari loyihasi va xarid hujjatlari (mavjud bo‘lsa).",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "112.1",
+       "text": "Shift balandligi kamida 4 metr",
+       "input": {
+        "kind": "number",
+        "unit": "m",
+        "min": 4,
+        "rule": "Shift balandligi kamida 4 m"
+       }
+      }
+     ]
+    },
+    {
+     "n": 113,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Pol konstruksiyasi va yuklanishga hisob (t/m²) ko‘rsatilgan loyiha yoki pol sinovi bo‘yicha laboratoriya xulosasi, changga qarshi qoplama bo‘yicha ijro hujjatlari.",
+     "docIds": [
+      "D43"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "113.1",
+       "text": "Pol - asfalt yoki beton plitka, beton va changga qarshi qoplamasiz",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 114,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Yuk liftlari texnik pasportlari (yuk ko‘tarish quvvati), davlat ro‘yxatidan o‘tganligi va texnik ko‘rik dalolatnomalari.",
+     "docIds": [
+      "D43",
+      "D17",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "114.1",
+       "text": "Koʻp qavatli bino boʻlganda - yuk liftlari",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 115,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor).",
+     "docsHint": "Darvozalar soni va ombor maydoniga nisbati ko‘rsatilgan reja, avtomatlashtirilgan darvozalar (dok-leveller) texnik pasportlari va o‘rnatish dalolatnomasi.",
+     "docIds": [
+      "D43",
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "115.1",
+       "text": "Pol bilan bir sathda joylashgan darvozalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 116,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun; Mehnat kodeksi.",
+     "docsHint": "Yordamchi xonalar (hojatxona, dush, kiyim almashtirish) ko‘rsatilgan qavat rejasi/eksplikatsiya, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D21"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "116.1",
+       "text": "Yordamchi xonalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 117,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "117.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 118,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Avtomatik yong‘in signalizatsiyasi va o‘t o‘chirish tizimi loyihasi, foydalanishga topshirish dalolatnomasi, texnik xizmat shartnomasi (litsenziyali tashkilot), FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "118.1",
+       "text": "Yongʻindan ogohlantiruvchi va oʻt oʻchirish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 119,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "119.1",
+       "text": "Yuk va yengil avtotransport vositalari toʻxtab turishi va manyovr amalga oshirishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 120,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor).",
+     "docsHint": "Pandus ko‘rsatilgan ijro chizmasi, qabul qilish dalolatnomasi, fotosurat.",
+     "docIds": [
+      "D47"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "120.1",
+       "text": "Yukni transport vositalariga ortish yoki undan tushirish uchun pandus",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 121,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari.",
+     "docIds": [
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "121.1",
+       "text": "Hudud perimetri boʻylab qoʻriqlash xizmati",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 122,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "122.1",
+       "text": "Telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 123,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"d\" kichik bandi (\"S\" toifadagi ombor); Shaharsozlik kodeksi; ShNQ.",
+     "docsHint": "Isitish tizimi loyihasi va qabul qilish dalolatnomasi, qozonxona/issiqlik manbai pasporti.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "123.1",
+       "text": "Isitish tizimi boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombor-d",
+   "title": "“D” toifadagi ombor",
+   "condition": "ombor:D",
+   "bands": [
+    {
+     "n": 124,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor).",
+     "docsHint": "Ombor texnik pasporti (inventarizatsiya), kadastr pasporti — ombor maydoni (m²).",
+     "docIds": [
+      "D18"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "124.1",
+       "text": "Maydoni",
+       "input": {
+        "kind": "number",
+        "unit": "m²"
+       }
+      }
+     ]
+    },
+    {
+     "n": 125,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor); Shaharsozlik kodeksi; amaldagi shaharsozlik normalari va qoidalari (ShNQ).",
+     "docsHint": "Ombor binosining loyiha hujjatlari (arxitektura va konstruktiv qismlar: ustunlar to‘ri, qavatlar soni), foydalanishga qabul qilish dalolatnomasi, texnik pasport.",
+     "docIds": [
+      "D43",
+      "D17"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "125.1",
+       "text": "Yertoʻla xonalari yoki isitilmaydigan ishlab chiqarish xonalari yoki angarlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 126,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor); Shaharsozlik kodeksi; \"Aholining sanitariya-epidemiologik osoyishtaligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Shamollatish tizimi loyihasi, pasporti va sinov (sozlash) dalolatnomasi.",
+     "docIds": [
+      "D44"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "126.1",
+       "text": "Shamollatish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 127,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Avtomatik yong‘in signalizatsiyasi va o‘t o‘chirish tizimi loyihasi, foydalanishga topshirish dalolatnomasi, texnik xizmat shartnomasi (litsenziyali tashkilot), FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "127.1",
+       "text": "Yongʻindan ogohlantiruvchi va oʻt oʻchirish tizimi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 128,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor).",
+     "docsHint": "Bosh rejada yuk va yengil avtomobillar to‘xtash joylari hamda manyovr maydonlari (o‘lchamlari, mashina-o‘rinlar soni) ko‘rsatilgan sxema, fotosuratlar.",
+     "docIds": [
+      "D18",
+      "D07"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "128.1",
+       "text": "Yuk avtotransport vositalari va yengil turdagi avtomobillar toʻxtab turishi uchun maydonlar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 129,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor); \"Telekommunikatsiyalar to‘g‘risida\"gi Qonun.",
+     "docsHint": "Telekommunikatsiya operatori bilan shartnoma (optik tolali ulanish), ulanish dalolatnomasi.",
+     "docIds": [
+      "D29"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "129.1",
+       "text": "Telekommunikatsiyalar",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 130,
+     "legal": "VMQ-633, 1-ilova, 19-bandning \"e\" kichik bandi (\"D\" toifadagi ombor).",
+     "docsHint": "Qo‘riqlash shartnomasi (Milliy gvardiya qo‘riqlash boshqarmasi yoki tegishli tashkilot) yoki o‘z qo‘riqlash xizmati shtat jadvali, perimetr to‘sig‘i va yoritish sxemasi, obodonlashtirish fotosuratlari.",
+     "docIds": [
+      "D39"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "130.1",
+       "text": "Hudud perimetri boʻylab qoʻriqlash xizmati boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terminal",
+   "title": "Terminal va konteyner maydoni",
+   "condition": null,
+   "bands": [
+    {
+     "n": 131,
+     "legal": "VMQ-633, 1-ilova, 23-band (konteyner saqlash joylari qoplamasi va yoritish).",
+     "docsHint": "Terminal maydonchasi qoplamasi (monolit temir-beton / asfalt-beton) ko‘rsatilgan loyiha yoki ijro chizmasi, qabul qilish dalolatnomasi, yoritish loyihasi, fotosuratlar.",
+     "docIds": [
+      "D48",
+      "D26"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "131.1",
+       "text": "Transport- logistika markazlarining konteynerlarni saqlash joylariga monolit temir- beton, temir- beton yoki asfalt- beton yotqizilgan va ular yoritish uskunalari bilan jihozlangan boʻlishi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 132,
+     "legal": "VMQ-633, 1-ilova, 23-band (konteynerlar orasidagi masofa 0,2 m, yo‘lak 0,8 m).",
+     "docsHint": "Konteynerlarni joylashtirish sxemasi (texnologik xarita) o‘lchamlari bilan, o‘lchov dalolatnomasi, fotosuratlar.",
+     "docIds": [
+      "D48"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "132.1",
+       "text": "Katta hajmdagi konteynerlarni saqlashda konteynerlar orasidagi masofa 0,2 metr, yuk qabul qiluvchi va topshiruvchilar yurishi uchun yoʻlak esa 0,8 metr boʻlishi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 133,
+     "legal": "VMQ-633, 1-ilova, 23-band (maxsus texnika — chorpoya kran, richstaker — manyovr maydonlari); \"Xavfli ishlab chiqarish obyektlarining sanoat xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Terminal texnologik sxemasi (manyovr maydonlari kengligi bilan), maxsus texnika texnik pasportlari va davlat ro‘yxatidan o‘tganlik hujjatlari, ishlarni xavfsiz bajarish loyihasi (PPR).",
+     "docIds": [
+      "D48",
+      "D19"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "133.1",
+       "text": "Yuklarni ortish va tushirishda yuk avtotransport vositalari va maxsus texnikalar (chorpoya kran, richstaker) harakatlanishi va manyovrni amalga oshirishi uchun maydonlar boʻlishi (bunda maydon kengligi yuk ortish va tushirish vositasi turiga qarab belgilanadi)",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 134,
+     "legal": "VMQ-633, 1-ilova, 23-band (temir yo‘l yo‘laklari cheti beton to‘siqlar (bordyur) bilan o‘ralishi).",
+     "docsHint": "Temir yo‘l yo‘laklari bo‘ylab bordyur o‘rnatilganligi ko‘rsatilgan ijro chizmasi, qabul qilish dalolatnomasi, fotosuratlar.",
+     "docIds": [
+      "D48"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "134.1",
+       "text": "Yuk ortish- tushirish ishlarida richstakerlarning xavfsiz ishlashi uchun temir yoʻl yoʻlaklari cheti beton toʻsiqlar (bordyur) bilan oʻralgan boʻlishi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 135,
+     "legal": "VMQ-633, 1-ilova, 23-band (tashrif buyuruvchilar uchun xavfsiz harakatlanish); \"Mehnatni muhofaza qilish to‘g‘risida\"gi Qonun.",
+     "docsHint": "Terminal hududida piyodalar va transport harakati sxemasi, ogohlantiruvchi belgilar joylashuvi, tashrif buyuruvchilar uchun xavfsizlik yo‘riqnomasi va instruktaj jurnali.",
+     "docIds": [
+      "D48",
+      "D22"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "135.1",
+       "text": "Terminal hududi va konteynerlarni saqlash joyiga tashrif buyuruvchilar uchun xavfsiz harakatlanish sharoiti yaratilgan boʻlishi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 136,
+     "legal": "VMQ-633, 1-ilova, 23-band (ochiq turdagi bojxona ombori bo‘lsa — kamida bitta usti yopiq ko‘rik maydonchasi); Bojxona kodeksi.",
+     "docsHint": "Usti yopiq ko‘rik maydonchasi texnik pasporti/qabul dalolatnomasi, bojxona organi bilan kelishilgan joylashuv sxemasi; ochiq bojxona ombori bo‘yicha reyestr guvohnomasi.",
+     "docIds": [
+      "D15",
+      "D16"
+     ],
+     "condition": "ochiq_bojxona",
+     "optional": false,
+     "items": [
+      {
+       "id": "136.1",
+       "text": "Ochiq turdagi bojxona ombori mavjud boʻlgan taqdirda, bojxona nazorati ostida yuklarni ortish va tushirish uchun bittadan kam boʻlmagan usti yopiq koʻrik maydonchasi boʻlishi",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    },
+    {
+     "n": 137,
+     "legal": "VMQ-633, 1-ilova, 23-band (gidrantlar, videokuzatuv kameralari); \"Yong‘in xavfsizligi to‘g‘risida\"gi Qonun.",
+     "docsHint": "Tashqi yong‘in o‘chirish suv ta’minoti (gidrantlar) sxemasi va sinov dalolatnomasi, videokuzatuv kameralari joylashuv sxemasi, FVV xulosasi.",
+     "docIds": [
+      "D38",
+      "D25",
+      "D20"
+     ],
+     "condition": null,
+     "optional": false,
+     "items": [
+      {
+       "id": "137.1",
+       "text": "Yongʻin va xavfsizlik ogohlantiruvchi qurilmalari (gidrantlar, videokuzatuv kameralari) boʻlishi lozim",
+       "input": {
+        "kind": "yesno"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "D01",
+   "title": "Davlat ro‘yxatidan o‘tganlik guvohnomasi (yagona reyestr ko‘chirmasi)",
+   "group": "umumiy"
+  },
+  {
+   "id": "D02",
+   "title": "Ustav",
+   "group": "umumiy"
+  },
+  {
+   "id": "D03",
+   "title": "IFUT (OKED) kodlari bo‘yicha Soliq qo‘mitasi ma’lumotnomasi",
+   "group": "umumiy"
+  },
+  {
+   "id": "D04",
+   "title": "Yer uchastkasining kadastr pasporti",
+   "group": "yer"
+  },
+  {
+   "id": "D05",
+   "title": "Ko‘chmas mulk huquqi davlat ro‘yxatidan o‘tganligi to‘g‘risida ko‘chirma",
+   "group": "yer"
+  },
+  {
+   "id": "D06",
+   "title": "Yer ajratish to‘g‘risida hokim qarori yoki E-auksion bayonnomasi",
+   "group": "yer"
+  },
+  {
+   "id": "D07",
+   "title": "Bosh reja (genplan) va hududlar eksplikatsiyasi",
+   "group": "yer"
+  },
+  {
+   "id": "D08",
+   "title": "Situatsion reja (yo‘l, temir yo‘lgacha masofalar bilan)",
+   "group": "yer"
+  },
+  {
+   "id": "D09",
+   "title": "Avtomobil yo‘llari qo‘mitasi ma’lumotnomasi (yo‘l indeksi, masofa)",
+   "group": "yer"
+  },
+  {
+   "id": "D10",
+   "title": "Uchastka muhofaza etiladigan hudud / qishloq xo‘jaligi yerlari tarkibida emasligi to‘g‘risida ma’lumotnoma",
+   "group": "yer"
+  },
+  {
+   "id": "D11",
+   "title": "Yuk aylanmasi hisoboti (oxirgi 12 oy) va 15 yillik yuk oqimi prognozi",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D12",
+   "title": "Tashuvchilar, ekspeditorlar va mijozlar bilan shartnomalar ro‘yxati",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D13",
+   "title": "Davlat ekologik ekspertizasi xulosasi",
+   "group": "xulosa"
+  },
+  {
+   "id": "D14",
+   "title": "Energoaudit xulosasi va energiya tejamkor uskunalar hujjatlari",
+   "group": "xulosa"
+  },
+  {
+   "id": "D15",
+   "title": "Bojxona nazorati zonasi bo‘yicha bojxona organi kelishuvi va zona sxemasi",
+   "group": "bojxona"
+  },
+  {
+   "id": "D16",
+   "title": "Bojxona ombori / VSO egalari reyestriga kiritilganlik guvohnomasi",
+   "group": "bojxona"
+  },
+  {
+   "id": "D17",
+   "title": "Bino va inshootlarni foydalanishga qabul qilish dalolatnomalari",
+   "group": "bino"
+  },
+  {
+   "id": "D18",
+   "title": "Bino va inshootlarning texnik pasportlari (inventarizatsiya)",
+   "group": "bino"
+  },
+  {
+   "id": "D19",
+   "title": "Maxsus texnika va yuk ko‘tarish mexanizmlari: ro‘yxat, pasportlar, davlat ro‘yxati, texnik ko‘rik",
+   "group": "texnika"
+  },
+  {
+   "id": "D20",
+   "title": "FVV yong‘in xavfsizligi bo‘yicha xulosasi",
+   "group": "xulosa"
+  },
+  {
+   "id": "D21",
+   "title": "Sanitariya-epidemiologik xulosa",
+   "group": "xulosa"
+  },
+  {
+   "id": "D22",
+   "title": "Mehnat muhofazasi hujjatlari (ish o‘rinlari attestatsiyasi, buyruq, yo‘riqnomalar)",
+   "group": "xulosa"
+  },
+  {
+   "id": "D23",
+   "title": "Eksport-import jo‘natmalari: bojxona deklaratsiyalari, CMR / SMGS nusxalari",
+   "group": "bojxona"
+  },
+  {
+   "id": "D24",
+   "title": "“Yagona darcha” idoralari bilan ijara shartnomalari / memorandumlar",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D25",
+   "title": "Videokuzatuv tizimi loyihasi, kameralar ro‘yxati, ishga tushirish dalolatnomasi (90 kun arxiv)",
+   "group": "tizim"
+  },
+  {
+   "id": "D26",
+   "title": "Yoritish tizimi loyihasi va qabul qilish dalolatnomasi",
+   "group": "tizim"
+  },
+  {
+   "id": "D27",
+   "title": "Temir yo‘l kirish yo‘li texnik pasporti va undan foydalanish shartnomasi",
+   "group": "transport"
+  },
+  {
+   "id": "D28",
+   "title": "Suv yo‘li / prichal va kemalar hujjatlari",
+   "group": "transport"
+  },
+  {
+   "id": "D29",
+   "title": "Telekommunikatsiya operatori bilan shartnoma (optik tola)",
+   "group": "tizim"
+  },
+  {
+   "id": "D30",
+   "title": "Raqam taniydigan tizim va Bojxona qo‘mitasi integratsiyasi hujjatlari",
+   "group": "tizim"
+  },
+  {
+   "id": "D31",
+   "title": "Perimetr to‘sig‘i qabul qilish dalolatnomasi",
+   "group": "bino"
+  },
+  {
+   "id": "D32",
+   "title": "Transport harakati sxemasi, yo‘llar ijro chizmasi va o‘lchov dalolatnomasi",
+   "group": "bino"
+  },
+  {
+   "id": "D33",
+   "title": "Evakuatsiya rejasi (FVV bilan kelishilgan)",
+   "group": "xulosa"
+  },
+  {
+   "id": "D34",
+   "title": "Xizmat ko‘rsatish obyektlari shartnomalari",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D35",
+   "title": "Avtomatlashgan kirish-chiqish nazorati tizimi hujjatlari",
+   "group": "tizim"
+  },
+  {
+   "id": "D36",
+   "title": "WMS / TOS dasturiy ta’minoti litsenziyasi va joriy etish dalolatnomasi",
+   "group": "tizim"
+  },
+  {
+   "id": "D37",
+   "title": "Tarozilarning qiyoslash (poverka) guvohnomalari",
+   "group": "texnika"
+  },
+  {
+   "id": "D38",
+   "title": "Yong‘in va qo‘riqlash signalizatsiyasi loyihasi va xizmat shartnomasi",
+   "group": "tizim"
+  },
+  {
+   "id": "D39",
+   "title": "Qo‘riqlash shartnomasi yoki qo‘riqlash xizmati shtat jadvali",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D40",
+   "title": "Ichki aloqa tizimi hujjatlari",
+   "group": "tizim"
+  },
+  {
+   "id": "D41",
+   "title": "Drenaj tizimi loyihasi va qabul dalolatnomasi",
+   "group": "bino"
+  },
+  {
+   "id": "D42",
+   "title": "Zaxira elektr ta’minoti, podstansiya va issiqlik uzeli hujjatlari",
+   "group": "texnika"
+  },
+  {
+   "id": "D43",
+   "title": "Ombor binolari loyiha hujjatlari (konstruksiya, pol yuklanishi, balandlik)",
+   "group": "ombor"
+  },
+  {
+   "id": "D44",
+   "title": "Shamollatish, isitish va harorat nazorati tizimlari pasportlari",
+   "group": "ombor"
+  },
+  {
+   "id": "D45",
+   "title": "Xodimlarni hisobga olish (SKUD) tizimi hujjatlari",
+   "group": "tizim"
+  },
+  {
+   "id": "D46",
+   "title": "3PL / 2PL logistika operatori shartnomasi",
+   "group": "faoliyat"
+  },
+  {
+   "id": "D47",
+   "title": "Darvozalar, pandus va yuk liftlari pasportlari",
+   "group": "ombor"
+  },
+  {
+   "id": "D48",
+   "title": "Terminal texnologik sxemasi (konteyner joylashuvi, manyovr maydonlari)",
+   "group": "terminal"
+  }
+ ],
+ "docGroups": {
+  "umumiy": "Umumiy",
+  "yer": "Yer va joylashuv",
+  "faoliyat": "Faoliyat va shartnomalar",
+  "xulosa": "Xulosalar",
+  "bojxona": "Bojxona",
+  "bino": "Bino va inshootlar",
+  "texnika": "Texnika va uskunalar",
+  "tizim": "Tizimlar",
+  "transport": "Transport",
+  "ombor": "Omborlar",
+  "terminal": "Terminal"
+ },
+ "photos": [
+  {
+   "id": "ombor",
+   "title": "Ombor hududi"
+  },
+  {
+   "id": "toxtash",
+   "title": "Transport vositalari uchun to‘xtab turish joyi"
+  },
+  {
+   "id": "terminal",
+   "title": "Terminal hududi va konteynerlarni saqlash joyi"
+  },
+  {
+   "id": "mamuriy",
+   "title": "Ma’muriy hudud"
+  },
+  {
+   "id": "nop",
+   "title": "Kirish va chiqish nazorat-o‘tkazish punkti"
+  },
+  {
+   "id": "yashil",
+   "title": "Yashil hudud"
+  }
+ ]
+}
